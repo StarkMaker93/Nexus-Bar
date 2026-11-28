@@ -1,0 +1,6 @@
+psutil
+pycaw
+comtypes
+screen-brightness-control
+pystray
+Pillow
