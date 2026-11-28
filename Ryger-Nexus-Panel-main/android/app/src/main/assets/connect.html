@@ -1,0 +1,219 @@
+<!doctype html>
+<!-- RYGER NEXUS MOBILE — Copyright (C) 2026 Starkmaker (RYGER-93) — SPDX-License-Identifier: GPL-3.0-only -->
+<html lang="it" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>RYGER NEXUS MOBILE</title>
+<style>
+:root{--bg:#07060f;--bg2:#120a2a;--sf:#0f0d22;--sf2:#1a1540;--ln:#2f2768;--tx:#eaf6ff;--mu:#8d86b8;--track:#221b52;
+ --ac:#00f0ff;--ac2:#ff2bd6;--ok:#39ff9a;--wa:#fcee0a;--er:#ff3b6b;--on:#06121a;--gl:0 0 12px rgba(0,240,255,.5);--grid:rgba(0,240,255,.05);
+ --fh:"Bahnschrift","Rajdhani","Roboto Condensed","sans-serif-condensed",sans-serif;font-family:Roboto,"Segoe UI",system-ui,sans-serif}
+[data-theme=light]{--bg:#f1f3ff;--bg2:#fde8f7;--sf:#ffffff;--sf2:#eceeff;--ln:#c3c8f0;--tx:#14112e;--mu:#5f5a8c;--track:#dde0fa;
+ --ac:#0093b8;--ac2:#e0148c;--ok:#00a35a;--wa:#c98500;--er:#e0143c;--on:#ffffff;--gl:0 0 10px rgba(224,20,140,.25);--grid:rgba(224,20,140,.06)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--tx)}
+body{background:radial-gradient(800px 420px at 100% -10%,var(--bg2),transparent 70%),var(--bg);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/34px 34px}
+.wrap{position:relative;max-width:980px;margin:0 auto;padding:18px 16px 40px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+header .lg{width:58px;height:58px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 0 8px rgba(0,240,255,.45))}
+h1{font-family:var(--fh);font-size:1.5rem;letter-spacing:.12em;margin:0;text-transform:uppercase}
+header small{display:block;color:var(--ac2);font-size:.82rem;letter-spacing:.06em}
+#theme{margin-left:auto;background:var(--sf);border:1px solid var(--ln);color:var(--ac);width:46px;height:46px;font-size:1.3rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.card{position:relative;background:linear-gradient(160deg,var(--sf),var(--sf2));border:1px solid var(--ln);padding:16px 18px;
+ clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+.card::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;background:var(--ac);box-shadow:var(--gl)}
+.card.b::before{background:var(--ac2)}
+.lab{font-family:var(--fh);letter-spacing:.14em;text-transform:uppercase;font-size:.76rem;color:var(--mu);margin-bottom:10px}
+.state{display:flex;align-items:center;gap:14px}
+.radar{width:54px;height:54px;border-radius:50%;border:2px solid var(--ac);position:relative;flex-shrink:0;box-shadow:var(--gl)}
+.radar::after{content:"";position:absolute;inset:6px;border-radius:50%;border:2px dashed var(--ac2);animation:spin 3s linear infinite}
+.radar.ok{border-color:var(--ok)}.radar.ok::after{border:0;background:var(--ok);inset:16px;animation:none}
+.radar.er{border-color:var(--er)}.radar.er::after{border:0;background:var(--er);inset:16px;animation:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+#msg{font-size:1.05rem;font-weight:600;line-height:1.35}
+#sub{color:var(--mu);font-size:.86rem;margin-top:3px}
+#log{margin-top:12px;font-size:.8rem;font-family:ui-monospace,Menlo,Consolas,monospace}
+#log div{padding:3px 0;color:var(--mu);word-break:break-word}#log .g{color:var(--ok)}#log .r{color:var(--er)}#log .y{color:var(--wa)}
+label{display:block;font-size:.82rem;color:var(--mu);margin:14px 0 5px}
+input[type=text],input[type=number]{width:100%;padding:14px 12px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;font-size:1.05rem;outline:0;-webkit-user-select:text;user-select:text}
+input:focus{border-color:var(--ac);box-shadow:var(--gl)}
+#token{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.6rem;letter-spacing:.18em;text-align:center;text-transform:uppercase;color:var(--ac)}
+.hint{font-size:.76rem;color:var(--mu);margin-top:5px;line-height:1.4}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px dashed var(--ln);font-size:.95rem}
+.tg:last-of-type{border-bottom:0}
+.sw{position:relative;width:54px;height:30px;background:var(--track);border:1px solid var(--ln);flex-shrink:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;background:var(--mu);transition:all .2s}
+.sw.on{background:rgba(0,240,255,.2);border-color:var(--ac)}.sw.on::after{left:27px;background:var(--ac);box-shadow:var(--gl)}
+.btn{display:block;width:100%;padding:16px 10px;margin-top:12px;border:1px solid var(--ln);background:var(--sf2);color:var(--tx);font-family:var(--fh);letter-spacing:.1em;text-transform:uppercase;font-size:1rem}
+.btn.pri{background:var(--ac);color:var(--on);border-color:var(--ac);box-shadow:var(--gl)}
+.btn.sec{border-color:var(--ac2);color:var(--ac2)}
+.btn:disabled{opacity:.4}
+.btn:active{background:var(--ac2);color:#fff;border-color:var(--ac2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+details{margin-top:12px;border-top:1px dashed var(--ln);padding-top:8px}
+summary{font-family:var(--fh);letter-spacing:.1em;text-transform:uppercase;font-size:.85rem;color:var(--ac);padding:8px 0}
+ol{margin:6px 0 0;padding-left:20px;font-size:.88rem;line-height:1.55;color:var(--tx)}ol li{margin-bottom:6px}
+.net{display:inline-block;padding:3px 9px;border:1px solid var(--ln);font-size:.78rem;margin-right:6px;margin-top:6px}
+.net.ok{color:var(--ok);border-color:var(--ok)}.net.er{color:var(--er);border-color:var(--er)}
+#count{color:var(--ok);font-size:.9rem;margin-top:8px}
+.foot{margin-top:18px;text-align:center;color:var(--mu);font-size:.78rem;line-height:1.6}
+.foot button{background:none;border:0;color:var(--ac);font:inherit;text-decoration:underline;padding:4px 8px}
+#legal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:20;display:flex;align-items:center;justify-content:center;padding:12px}
+#legal[hidden]{display:none}
+#legal .box{width:min(820px,100%);max-height:92vh;display:flex;flex-direction:column;background:var(--sf);border:1px solid var(--ac);box-shadow:var(--gl);padding:14px 16px}
+#legal h2{font-family:var(--fh);letter-spacing:.1em;text-transform:uppercase;font-size:1rem;margin:0 0 8px}
+#legal pre{flex:1;overflow:auto;margin:8px 0;padding:10px;background:var(--bg);border:1px solid var(--ln);white-space:pre-wrap;word-break:break-word;font-size:.74rem;line-height:1.45;-webkit-user-select:text;user-select:text}
+#legal .row{display:flex;gap:8px;flex-wrap:wrap}#legal .row .btn{margin-top:6px;flex:1 1 140px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <img class="lg" src="logo.png" alt="RYGER NEXUS">
+  <div><h1>RYGER NEXUS MOBILE</h1><small id="ver">RYGER-93 | A Starkmaker Project</small></div>
+  <button id="theme" aria-label="Cambia tema">☾</button>
+ </header>
+
+ <div class="cols">
+  <div>
+   <div class="card">
+    <div class="lab">Stato</div>
+    <div class="state"><div class="radar" id="radar"></div><div><div id="msg">Avvio…</div><div id="sub"></div></div></div>
+    <div id="count" hidden></div>
+    <button class="btn pri" id="open" disabled>Apri il pannello</button>
+    <div id="nets"></div>
+    <div id="log"></div>
+   </div>
+  </div>
+
+  <div>
+   <div class="card b">
+    <div class="lab">Collegamento</div>
+    <label for="token">Codice di accesso (lo trovi nel programma sul PC)</label>
+    <input id="token" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX" maxlength="40">
+    <div class="hint">Con il cavo USB non serve: il PC lo imposta da solo.</div>
+    <label for="remote">Indirizzo del PC (facoltativo)</label>
+    <input id="remote" type="text" inputmode="url" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="es. 192.168.1.20">
+    <div class="hint">Di solito il PC viene trovato da solo sulla rete Wi-Fi. Scrivilo solo se non compare, o per una VPN.</div>
+
+    <div class="tg" style="margin-top:8px"><span>Apri il pannello appena trovo il PC</span><button class="sw" id="sw-auto" aria-label="Apertura automatica"></button></div>
+    <div class="tg"><span>Tieni lo schermo acceso</span><button class="sw" id="sw-keep" aria-label="Schermo sempre acceso"></button></div>
+
+    <button class="btn pri" id="save">Salva e connetti</button>
+    <div class="two"><button class="btn sec" id="disc">Cerca il PC in rete</button><button class="btn" id="retry">Riprova</button></div>
+
+    <details>
+     <summary>Il Wi-Fi non si collega? Controlla qui</summary>
+     <ol>
+      <li>Tablet e PC devono essere sulla <b>stessa rete Wi-Fi</b> (non dati mobili, non rete ospiti).</li>
+      <li>Sul PC, in RYGER NEXUS PANEL, lascia attiva la voce <b>«Consenti il collegamento da Wi-Fi»</b>.</li>
+      <li>Sempre sul PC premi <b>«Sblocca firewall»</b> una volta e conferma: Windows altrimenti blocca il tablet.</li>
+      <li>Controlla che il <b>codice</b> sia uguale a quello del PC (le lettere non hanno 0, O, 1, I).</li>
+      <li>Alcuni router hanno «isolamento client / AP isolation»: va disattivato.</li>
+     </ol>
+     <div class="hint" id="myip" style="margin-top:10px"></div>
+    </details>
+   </div>
+  </div>
+ </div>
+ <div class="foot">
+  <div><b>RYGER NEXUS MOBILE</b> <span id="appver"></span> · RYGER-93 | A Starkmaker Project</div>
+  <div>Copyright (C) 2026 Starkmaker (RYGER-93)<br>Licensed under the GNU General Public License v3.0.</div>
+  <div>Programma libero, fornito SENZA ALCUNA GARANZIA, nei limiti consentiti dalla legge.</div>
+  <div><button id="b-lic">Licenza GPL-3.0</button> · <button id="b-3p">Componenti di terze parti</button> · <button id="b-cp">Informazioni</button></div>
+ </div>
+</div>
+<div id="legal" hidden><div class="box"><h2 id="lt"></h2><pre id="lp"></pre><div class="row"><button class="btn" id="lc">Chiudi</button></div></div></div>
+<script>
+const $=s=>document.querySelector(s);
+const A=window.Android;
+let CFG={token:'',remote:'',auto:true,keep:true,theme:'dark',ver:''};
+let theme='dark',foundAddr=null,cd=null,cdN=0;
+
+function applyTheme(t){
+  theme=t;const r=t==='auto'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):t;
+  document.documentElement.dataset.theme=r;$('#theme').textContent=t==='dark'?'☾':t==='light'?'☀':'◐';
+}
+$('#theme').onclick=()=>{const n=theme==='dark'?'light':theme==='light'?'auto':'dark';applyTheme(n);if(A)A.setTheme(n)};
+function sw(el,on){el.classList.toggle('on',!!on)}
+$('#sw-auto').onclick=()=>{CFG.auto=!CFG.auto;sw($('#sw-auto'),CFG.auto)};
+$('#sw-keep').onclick=()=>{CFG.keep=!CFG.keep;sw($('#sw-keep'),CFG.keep)};
+
+function setState(cls,msg,sub){
+  $('#radar').className='radar '+(cls||'');$('#msg').textContent=msg;$('#sub').textContent=sub||'';
+}
+function log(txt,cls){
+  const d=document.createElement('div');d.className=cls||'';d.textContent=txt;const l=$('#log');l.prepend(d);
+  while(l.children.length>7)l.removeChild(l.lastChild);
+}
+function stopCd(){if(cd){clearInterval(cd);cd=null}$('#count').hidden=true}
+function startCd(addr,name){
+  stopCd();cdN=2;$('#count').hidden=false;
+  const draw=()=>{$('#count').textContent='Apro il pannello di '+(name||'PC')+' tra '+cdN+'… (tocca «Rimani qui» per annullare)'};
+  draw();
+  cd=setInterval(()=>{cdN--;if(cdN<=0){stopCd();if(A)A.openPanel(addr)}else draw()},1000);
+}
+$('#open').onclick=()=>{if(foundAddr&&A){stopCd();A.openPanel(foundAddr)}};
+
+function nets(n){
+  if(!n)return;
+  let h='';
+  h+=`<span class="net ${n.type==='Wi-Fi'?'ok':n.type==='Offline'?'er':''}">${n.type}${n.rssi!=null&&n.type==='Wi-Fi'?' · '+n.rssi+' dBm':''}</span>`;
+  if(n.ips&&n.ips.length)h+=`<span class="net">Tablet: ${n.ips.join(', ')}</span>`;
+  $('#nets').innerHTML=h;
+  $('#myip').textContent=n.type==='Wi-Fi'?'Questo dispositivo è sul Wi-Fi'+(n.ips&&n.ips.length?' ('+n.ips.join(', ')+')':'')+'. Il PC deve avere un indirizzo con le stesse prime tre cifre.':
+    n.type==='Offline'?'Questo dispositivo non è collegato a nessuna rete.':'Questo dispositivo usa i dati mobili: collegati al Wi-Fi di casa.';
+}
+
+window.onNative=function(str){
+  let o;try{o=JSON.parse(str)}catch(e){return}
+  if(o.t==='log'){log((o.ok?'✔ ':'✖ ')+o.addr+' — '+o.msg,o.ok?'g':'r');return}
+  if(o.t==='state'){
+    nets(o.net);
+    if(o.s==='found'){
+      foundAddr=o.addr;$('#open').disabled=false;
+      setState('ok','Computer trovato: '+(o.name||o.addr),o.addr);
+      log('✔ '+o.addr+' — collegato','g');
+      if(o.auto&&CFG.auto)startCd(o.addr,o.name);
+    }else{
+      foundAddr=null;$('#open').disabled=true;stopCd();
+      if(o.s==='wrongcode')setState('er','Codice non corretto','Il PC '+(o.name?'«'+o.name+'» ':'')+'è stato trovato ('+o.addr+'), ma il codice è diverso. Scrivilo qui a destra.');
+      else if(o.s==='discovering')setState('','Cerco il PC in rete…',o.msg||'');
+      else if(o.s==='notfound')setState('er','Computer non trovato',o.msg||'Riprovo ogni pochi secondi.');
+      else setState('',o.msg||'Cerco il computer…',o.sub||'');
+    }
+  }
+};
+
+function save(){
+  const tk=$('#token').value.trim(),rm=$('#remote').value.trim();
+  if(A)A.save(tk,rm,CFG.auto,CFG.keep);
+  log('Salvato. Provo a connettermi…','y');
+}
+$('#save').onclick=()=>{$('#token').blur();$('#remote').blur();save()};
+$('#retry').onclick=()=>{if(A)A.retry();log('Riprovo…','y')};
+$('#disc').onclick=()=>{if(A)A.discover();setState('','Cerco il PC in rete…','Può servire qualche secondo.')};
+$('#token').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#save').click()}});
+
+function legal(title,asset,fallback){
+  $('#lt').textContent=title;let t='';try{t=A?A.readAsset(asset):''}catch(e){}
+  $('#lp').textContent=t||fallback;$('#legal').hidden=false;$('#lp').scrollTop=0}
+$('#b-lic').onclick=()=>legal('Licenza GNU GPL v3.0','LICENSE','Il testo completo è nel file LICENSE del progetto e su https://www.gnu.org/licenses/gpl-3.0.html');
+$('#b-3p').onclick=()=>legal('Componenti di terze parti','THIRD_PARTY_NOTICES.md','Elenco non disponibile in questa build.');
+$('#b-cp').onclick=()=>legal('Informazioni e copyright','COPYRIGHT-NOTICE.txt','Copyright (C) 2026 Starkmaker (RYGER-93). GPL-3.0-only.');
+$('#lc').onclick=()=>{$('#legal').hidden=true};
+(function init(){
+  if(!A){setState('er','Apri questa pagina dall’app','');return}
+  try{CFG=Object.assign(CFG,JSON.parse(A.getConfig()))}catch(e){}
+  $('#token').value=CFG.token||'';$('#remote').value=CFG.remote||'';
+  sw($('#sw-auto'),CFG.auto);sw($('#sw-keep'),CFG.keep);applyTheme(CFG.theme||'dark');
+  $('#appver').textContent=CFG.ver?'v'+CFG.ver:'';
+  nets(CFG.net);
+  setState('','Cerco il computer…',CFG.token?'':'Inserisci il codice oppure collega il cavo USB.');
+})();
+</script>
+</body>
+</html>
