@@ -1,0 +1,147 @@
+# RYGER NEXUS — Copyright (C) 2026 Starkmaker (RYGER-93) — SPDX-License-Identifier: GPL-3.0-only
+# Crea l'app Android firmata (RYGER NEXUS MOBILE) e il programma Windows (RYGER NEXUS PANEL).
+name: Crea RYGER NEXUS (APK + EXE)
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Copia i testi legali dentro l'app
+        run: cp LICENSE THIRD_PARTY_NOTICES.md COPYRIGHT-NOTICE.txt android/app/src/main/assets/
+
+      - name: Controlla la chiave di firma (Secrets)
+        env:
+          KS: ${{ secrets.RYGER_KEYSTORE_BASE64 }}
+          PW: ${{ secrets.RYGER_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KS" ] || [ -z "$PW" ]; then
+            echo "::error title=Chiave di firma mancante::Crea i Secrets RYGER_KEYSTORE_BASE64 e RYGER_KEYSTORE_PASSWORD (vedi docs/CONFIGURAZIONE-GITHUB.md). Senza chiave fissa l'app non si aggiorna sopra la versione installata."
+            exit 1
+          fi
+          echo "$KS" | base64 -d > "$RUNNER_TEMP/ryger.p12"
+          if ! keytool -list -keystore "$RUNNER_TEMP/ryger.p12" -storetype pkcs12 -storepass "$PW" -alias ryger-nexus > /dev/null 2>&1; then
+            echo "::error title=Chiave non valida::Il Secret RYGER_KEYSTORE_BASE64 non si apre con la password data, oppure l'alias non è ryger-nexus."
+            exit 1
+          fi
+          echo "RYGER_KEYSTORE_FILE=$RUNNER_TEMP/ryger.p12" >> "$GITHUB_ENV"
+
+      - name: Numero di versione
+        run: |
+          VN=$(tr -d '[:space:]' < VERSION)
+          # il numero cresce a ogni build (minuti dal 1/1/2026): garantisce che ogni build sia più nuova della precedente
+          VC=$(( ($(date -u +%s) - 1767225600) / 60 + 1000 ))
+          echo "VERSION_NAME=$VN" >> "$GITHUB_ENV"
+          echo "RYGER_VERSION_CODE=$VC" >> "$GITHUB_ENV"
+
+      - name: Compila e firma l'APK
+        env:
+          RYGER_KEYSTORE_PASSWORD: ${{ secrets.RYGER_KEYSTORE_PASSWORD }}
+        run: cd android && gradle clean assembleRelease --no-daemon
+
+      - name: Verifica firma e versione dell'APK
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          "$BT/apksigner" verify --print-certs "$APK" | tee cert.txt
+          CERT=$(grep -m1 "certificate SHA-256 digest" cert.txt | awk '{print $NF}')
+          "$BT/aapt2" dump badging "$APK" | head -1 | tee badge.txt
+          grep -q "name='com.ryger.pannello'" badge.txt && grep -q "versionCode='$RYGER_VERSION_CODE'" badge.txt && grep -q "versionName='$VERSION_NAME'" badge.txt \
+            || { echo "::error::L'APK non ha il pacchetto o la versione attesi"; exit 1; }
+          cp "$APK" RYGER-NEXUS-MOBILE.apk
+          SHA=$(sha256sum RYGER-NEXUS-MOBILE.apk | cut -d' ' -f1)
+          printf '{"versionName":"%s","versionCode":%s,"apkSha256":"%s","certSha256":"%s"}\n' "$VERSION_NAME" "$RYGER_VERSION_CODE" "$SHA" "$CERT" > build.json
+          {
+            echo "### APK firmato"
+            echo "- Versione: $VERSION_NAME (codice $RYGER_VERSION_CODE)"
+            echo "- Impronta certificato SHA-256: \`$CERT\` (deve essere sempre la stessa a ogni build)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RYGER-NEXUS-Android
+          path: |
+            RYGER-NEXUS-MOBILE.apk
+            build.json
+
+  exe:
+    needs: apk
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v4
+        with:
+          name: RYGER-NEXUS-Android
+          path: pc
+      - name: Scarica adb ufficiale di Google
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://dl.google.com/android/repository/platform-tools-latest-windows.zip -OutFile pt.zip
+          Expand-Archive pt.zip -DestinationPath pt
+          Copy-Item pt/platform-tools/adb.exe, pt/platform-tools/AdbWinApi.dll, pt/platform-tools/AdbWinUsbApi.dll pc/
+      - name: Crea l'exe (tutto incluso)
+        shell: bash
+        working-directory: pc
+        run: |
+          cp ../VERSION ../LICENSE ../COPYRIGHT-NOTICE.txt ../THIRD_PARTY_NOTICES.md .
+          pip install -r requirements.txt pyinstaller pip-licenses
+          { echo; echo "## Librerie Python incluse nell'exe (generato dalla build)"; echo; pip-licenses --format=markdown --with-urls; } >> THIRD_PARTY_NOTICES.md
+          python make_version_info.py
+          COMMON=(--noconsole --name RYGER-NEXUS-PANEL --icon icon.ico --version-file version_info.txt
+            --collect-all pycaw --collect-all comtypes --collect-all screen_brightness_control --collect-all pystray
+            --hidden-import pystray._win32 --hidden-import PIL._tkinter_finder
+            --exclude-module numpy --exclude-module scipy --exclude-module pandas --exclude-module matplotlib
+            --exclude-module IPython --exclude-module pytest --exclude-module setuptools
+            --add-data "panel.html;." --add-data "icon.png;." --add-data "icon.ico;." --add-data "logo.png;."
+            --add-data "VERSION;." --add-data "build.json;." --add-data "RYGER-NEXUS-MOBILE.apk;."
+            --add-data "LICENSE;." --add-data "COPYRIGHT-NOTICE.txt;." --add-data "THIRD_PARTY_NOTICES.md;."
+            --add-data "adb.exe;." --add-data "AdbWinApi.dll;." --add-data "AdbWinUsbApi.dll;.")
+          # 1) exe singolo (portabile, ma a ogni avvio Windows deve scompattarlo: lento al primo avvio)
+          python -m PyInstaller --onefile "${COMMON[@]}" ryger_nexus_panel.py
+          # 2) cartella «veloce»: si avvia subito (niente scompattamento); si copia l'intera cartella dove si vuole
+          python -m PyInstaller --onedir --distpath dist-veloce --workpath build-veloce "${COMMON[@]}" ryger_nexus_panel.py
+          mv dist-veloce/RYGER-NEXUS-PANEL dist-veloce/RYGER-NEXUS-PANEL-veloce
+          powershell -NoProfile -Command "Compress-Archive -Path dist-veloce/RYGER-NEXUS-PANEL-veloce -DestinationPath dist/RYGER-NEXUS-PANEL-veloce.zip -Force"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RYGER-NEXUS-Windows
+          path: |
+            pc/dist/RYGER-NEXUS-PANEL.exe
+            pc/dist/RYGER-NEXUS-PANEL-veloce.zip
+
+  release:
+    needs: [apk, exe]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+      - name: Pubblica nelle Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd out
+          VN=$(python3 -c "import json;print(json.load(open('RYGER-NEXUS-Android/build.json'))['versionName'])")
+          CERT=$(python3 -c "import json;print(json.load(open('RYGER-NEXUS-Android/build.json'))['certSha256'])")
+          sha256sum RYGER-NEXUS-Windows/RYGER-NEXUS-PANEL.exe RYGER-NEXUS-Windows/RYGER-NEXUS-PANEL-veloce.zip RYGER-NEXUS-Android/RYGER-NEXUS-MOBILE.apk | sed 's#[A-Za-z-]*/##' > SHA256SUMS.txt
+          gh release create "v${VN}-${{ github.run_number }}" \
+            RYGER-NEXUS-Windows/RYGER-NEXUS-PANEL.exe RYGER-NEXUS-Windows/RYGER-NEXUS-PANEL-veloce.zip RYGER-NEXUS-Android/RYGER-NEXUS-MOBILE.apk SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "RYGER NEXUS ${VN} (build ${{ github.run_number }})" \
+            --notes "RYGER-NEXUS-PANEL.exe (Windows, singolo file) oppure RYGER-NEXUS-PANEL-veloce.zip (Windows, cartella che si avvia subito) e RYGER-NEXUS-MOBILE.apk (Android). Impronta del certificato di firma dell'APK: ${CERT}. Codice sorgente corrispondente: l'archivio sorgente di questo tag (licenza GPL-3.0). Programma fornito senza alcuna garanzia."
