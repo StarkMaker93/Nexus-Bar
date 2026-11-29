@@ -348,6 +348,24 @@ img.ai{width:1.15em;height:1.15em;object-fit:contain;vertical-align:middle;point
 .skg .key .em{font-size:calc(clamp(.8rem,46cqh,2.2rem)*var(--is,1));line-height:1}
 .skg .key .kl{font-size:calc(clamp(.55rem,16cqh,.85rem)*var(--ts,1));line-height:1.1}
 @container (max-height:36px){.skg .key .kl{display:none}}
+/* v3.3: icone scorciatoie ridimensionabili (la regola del tema era più specifica), cestino, orologio e calendario adattabili */
+.bgrid>.w .skg .key .em{font-size:calc(clamp(.8rem,46cqh,2.6rem)*var(--is,1));line-height:1}
+.bgrid>.w .skg .key .em img.ai{width:1em;height:1em}
+.bgrid>.w .tile .em img.ai{width:1.1em;height:1.1em}
+.pkw{display:flex;gap:4px;min-width:0}.pkw .pkr{flex:1}.pkdel{width:44px;flex-shrink:0;border:1px solid var(--ln);background:var(--sf);color:#ff5a6a;font-size:1.1rem}
+.anw{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;min-height:0;container-type:size}
+.anw svg.an{flex:1 1 0;min-height:0;max-width:100%;max-height:100%;width:auto;height:100%;aspect-ratio:1/1}
+.anw .cdd{flex:none;font-size:clamp(.45rem,9cqh,.9rem);line-height:1.1;margin:0}
+@container (max-height:90px){.anw .cdd{display:none}}
+.cal{height:100%;min-height:0;container-type:size;display:flex;flex-direction:column}
+.cal .cm{flex:none;font-size:clamp(.5rem,9cqh,1.15rem);line-height:1.1;margin:0 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal .cg{flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(7,minmax(0,1fr));gap:0}
+.cal .cg span{display:flex;align-items:center;justify-content:center;min-height:0;min-width:0;overflow:hidden;font-size:clamp(.4rem,min(8cqw,9cqh),1.05rem);line-height:1}
+.mixw .row{margin-bottom:6px}
+/* tasto grande: leggibile anche in 2×2 */
+.tile{min-width:0;min-height:0;padding:2px;overflow:hidden}
+.bgrid>.w .tile .em{font-size:clamp(1rem,min(30cqw,34cqh),2.6rem)}
+.bgrid>.w .tile b{font-size:clamp(.55rem,min(11cqw,14cqh),.95rem);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.1}
 </style>
 </head>
 <body>
@@ -378,25 +396,7 @@ img.ai{width:1.15em;height:1.15em;object-fit:contain;vertical-align:middle;point
  <div id="wlist"></div>
 </section>
 
-<section class="tab" id="s-audio">
- <h3>Volume del computer</h3>
- <div class="row"><button class="sq js-mute" aria-label="Muto">🔊</button><input type="range" min="0" max="100" class="js-vol" data-k="vol"><span class="pc js-volp">–</span></div>
- <h3>Luminosità schermo</h3>
- <div class="row"><span style="font-size:1.4rem">☀</span><input type="range" min="0" max="100" class="js-bri" data-k="bright"><span class="pc js-brip">–</span></div>
- <h3>Mixer per programma</h3><div id="mix"></div>
-</section>
-
-<section class="tab" id="s-media">
- <h3>Volume</h3><div class="card" id="m-vol" style="max-width:440px;margin-bottom:6px"></div>
- <h3>Musica</h3>
- <div class="mrow c3"><button class="key" data-key="prev"><span class="em">⏮</span>Precedente</button><button class="key" data-key="playpause"><span class="em">⏯</span>Play / Pausa</button><button class="key" data-key="next"><span class="em">⏭</span>Successivo</button></div>
- <div class="mrow c3"><button class="key" data-key="voldown"><span class="em">🔉</span>Volume −</button><button class="key" data-key="mute"><span class="em">🔇</span>Mute</button><button class="key" data-key="volup"><span class="em">🔊</span>Volume +</button></div>
- <h3>Video, YouTube, browser e lettori</h3>
- <div class="mrow c4"><button class="key" data-key="j"><span class="em">⏪</span>Indietro</button><button class="key" data-key="space"><span class="em">⏸</span>Pausa</button><button class="key" data-key="l"><span class="em">⏩</span>Avanti</button><button class="key" data-key="f"><span class="em">⛶</span>Schermo intero</button></div>
- <div class="mrow c4"><button class="key" data-key="left"><span class="em">◀</span>Indietro 5 s</button><button class="key" data-key="right"><span class="em">▶</span>Avanti 5 s</button><button class="key" data-key="c"><span class="em">💬</span>Sottotitoli</button><button class="key" data-key="m"><span class="em">🔇</span>Mute</button></div>
- <div class="mrow c1"><button class="key exit" data-key="esc"><span class="em">✕</span>Esci</button></div>
- <div class="sub">I tasti video inviano scorciatoie da tastiera (YouTube e molti lettori web le supportano). Non tutti i programmi le riconoscono: se un comando non risponde, quel lettore non lo supporta.</div>
-</section>
+<section class="tab" id="s-media"><div class="hbar" id="hb-media" data-b="media"></div><div class="bgrid" id="mgrid"></div></section>
 
 <section class="tab" id="s-mouse">
  <div id="pad">Trascina con un dito per muovere il mouse.<br>Tocco = clic · due dita = scorrimento · tocco con due dita = clic destro</div>
@@ -456,6 +456,11 @@ img.ai{width:1.15em;height:1.15em;object-fit:contain;vertical-align:middle;point
    <div class="btns" style="grid-template-columns:1fr 1fr"><button class="btn pri" id="b-conn">Codice e indirizzi</button><button class="btn sec" id="b-reconn">Ricollega</button></div>
    <div class="sub">Il codice si legge nel programma sul PC.</div>
   </div>
+  <div class="card"><div class="lab">Backup</div>
+   <div class="sub" style="margin:0 0 4px">Salva in un file Home, widget (posizione e misure), blocco note, Media, dock, colori e bottoni. Si può ripristinare quando vuoi.</div>
+   <div class="btns" style="grid-template-columns:1fr 1fr"><button class="btn pri" id="b-bk-save">Salva backup</button><button class="btn sec" id="b-bk-load">Ripristina</button></div>
+   <div class="sub">Il codice di accesso e le impostazioni del programma sul PC non fanno parte del backup.</div>
+  </div>
  </div>
 </section>
 
@@ -511,7 +516,7 @@ $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.clos
 function ask(msg,yes){return new Promise(res=>{sheet(`<h3>Conferma</h3><p style="margin:0 0 6px">${esc(msg)}</p><div class="btns" style="grid-template-columns:1fr 1fr"><button class="btn sec" id="ask-n">Annulla</button><button class="btn pri" id="ask-y">${esc(yes||'Sì')}</button></div>`);$('#ask-n').onclick=()=>{closeSheet();res(false)};$('#ask-y').onclick=()=>{closeSheet();res(true)}})}
 
 /* ---------- aspetto (salvato sul PC: vale per ogni collegamento) ---------- */
-const TABS=[['home','🏠','Home'],['stato','📊','Stato'],['info','🖥','Info PC'],['dash','🧩','Dashboard'],['finestre','🪟','Finestre'],['audio','🎚','Audio'],['media','🎵','Media'],['mouse','🖱','Mouse'],['tasti','⚡','Tasti'],['telefono','📱','Telefono'],['imp','⚙','Opzioni']];
+const TABS=[['home','🏠','Home'],['stato','📊','Stato'],['info','🖥','Info PC'],['dash','🧩','Dashboard'],['finestre','🪟','Finestre'],['media','🎵','Media'],['mouse','🖱','Mouse'],['tasti','⚡','Tasti'],['telefono','📱','Telefono'],['imp','⚙','Opzioni']];
 let UI={theme:'dark',glow:true,scale:'m',tabs:{},tab_order:[],sidebar:true,boards:{home:null,stato:null,dash:null},info:null,dash:{enabled:true},dock:{enabled:true,items:null},custom:{base:'dark'}};
 const orderedTabs=()=>{const order=UI.tab_order||[];return [...TABS].sort((a,b)=>(order.indexOf(a[0])<0?99:order.indexOf(a[0]))-(order.indexOf(b[0])<0?99:order.indexOf(b[0])))};
 const mq=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):null;
@@ -584,6 +589,7 @@ function buildNav(){
   $('#nav').innerHTML=logo+orderedTabs().filter(t=>tabOn(t[0])).map(t=>`<button data-t="${t[0]}" class="${t[0]===tab?'on':''}"><i>${t[1]}</i>${t[2]}</button>`).join('');
 }
 function go(id){
+  if(id==='audio')id='media';
   if(viewonly)id='info';
   if(!tabOn(id))id='home';
   tab=id;
@@ -684,7 +690,9 @@ const STW={};
 const needPh=()=>!A?'<div class="empty">Disponibile solo nell’app sul telefono.</div>':!PH?'<div class="empty">Leggo i dati del telefono…</div>':'';
 const THERM=['Normale','Lieve','Moderato','Forte','Critico','Emergenza','Spegnimento'];
 const HEALTH={2:'Buona',3:'Surriscaldata',4:'Esaurita',5:'Sovratensione',6:'Errore',7:'Fredda'};
-const noGpu='<div class="empty">Scheda video NVIDIA non rilevata (serve nvidia-smi).</div>';
+const noGpu='<div class="empty">Uso della scheda video non disponibile su questo PC.</div>';
+const gpuMem=()=>S.gpuM==null?'':(S.gpuMT?(S.gpuM/1024).toFixed(1)+' / '+(S.gpuMT/1024).toFixed(0)+' GB':(S.gpuM/1024).toFixed(1)+' GB in uso');
+const gpuSub=()=>[S.gpuT!=null?S.gpuT.toFixed(0)+' °C':'',gpuMem()].filter(Boolean).join(' · ')||'Temperatura non disponibile';
 const waiting='<div class="empty">In attesa dei dati…</div>';
 const cpuSub=()=>[S.cpuT!=null?'Temp. '+S.cpuT.toFixed(0)+' °C':'',S.freq?(S.freq/1000).toFixed(2)+' GHz':''].filter(Boolean).join(' · ')||'&nbsp;';
 
@@ -699,7 +707,7 @@ const REG={
  'clock-analog':{n:'Orologio analogico',c:'Orologi',d:'Quadrante con lancette al neon',s:'S',h:2,clk:1,
   op:[{k:'sec',l:'Lancetta dei secondi',t:'b',d:true},{k:'dig',l:'Ora digitale sotto',t:'b',d:true}],
   html:()=>{let t='';for(let i=0;i<60;i++){const a=i*6,big=i%5===0;t+=`<line x1="0" y1="${big?-84:-90}" x2="0" y2="-96" transform="rotate(${a})" stroke="${big?'var(--ac)':'var(--mu)'}" stroke-width="${big?4:1.6}"/>`}
-   return `<svg class="an" viewBox="-100 -100 200 200"><circle r="98" fill="none" stroke="var(--ln)" stroke-width="2"/>${t}<line class="hh" y2="-52" stroke="var(--ac)" stroke-width="6" stroke-linecap="round"/><line class="mh" y2="-76" stroke="var(--tx)" stroke-width="4" stroke-linecap="round"/><line class="sh" y1="14" y2="-86" stroke="var(--ac2)" stroke-width="2" stroke-linecap="round"/><circle r="5" fill="var(--ac2)"/></svg><div class="cdd sub" style="text-align:center"></div>`},
+   return `<div class="anw"><svg class="an" viewBox="-100 -100 200 200"><circle r="98" fill="none" stroke="var(--ln)" stroke-width="2"/>${t}<line class="hh" y2="-52" stroke="var(--ac)" stroke-width="6" stroke-linecap="round"/><line class="mh" y2="-76" stroke="var(--tx)" stroke-width="4" stroke-linecap="round"/><line class="sh" y1="14" y2="-86" stroke="var(--ac2)" stroke-width="2" stroke-linecap="round"/><circle r="5" fill="var(--ac2)"/></svg><div class="cdd sub" style="text-align:center"></div></div>`},
   upd:(el,w)=>{const d=new Date(),s=d.getSeconds(),m=d.getMinutes()+s/60,h=d.getHours()%12+m/60;
    const set=(c,a)=>{const e=el.querySelector(c);if(e)e.setAttribute('transform','rotate('+a+')')};
    set('.hh',h*30);set('.mh',m*6);set('.sh',s*6);const sh=el.querySelector('.sh');if(sh)sh.style.display=gv(w,'sec')?'':'none';
@@ -731,7 +739,7 @@ const REG={
  'perf-ram':{n:'Memoria (RAM)',c:'Prestazioni PC',d:'Memoria usata e libera',s:'S',live:1,op:[{k:'spark',l:'Grafico',t:'b',d:true}],
   html:w=>{const r=S.ram||0;return '<div class="rings">'+ring(r,lvl(r,'var(--ac2)'),Math.round(r)+'%','RAM')+`</div><div class="rl">${(S.ramU||0).toFixed(1)} di ${(S.ramT||0).toFixed(0)} GB</div>`+(gv(w,'spark')?spark(H.ram,100,'var(--ac2)'):'')}},
  'perf-gpu':{n:'Scheda video (GPU)',c:'Prestazioni PC',d:'Uso, temperatura e memoria video',s:'S',live:1,op:[{k:'spark',l:'Grafico',t:'b',d:true}],
-  html:w=>{if(S.gpu==null)return S.cpu==null?waiting:noGpu;return '<div class="rings">'+ring(S.gpu,lvl(S.gpu,'var(--ok)'),Math.round(S.gpu)+'%','GPU')+`</div><div class="rl">${S.gpuT.toFixed(0)} °C · ${(S.gpuM/1024).toFixed(1)} / ${(S.gpuMT/1024).toFixed(0)} GB</div>`+(gv(w,'spark')?spark(H.gpu,100,'var(--ok)'):'')}},
+  html:w=>{if(S.gpu==null)return S.cpu==null?waiting:noGpu;return '<div class="rings">'+ring(S.gpu,lvl(S.gpu,'var(--ok)'),Math.round(S.gpu)+'%','GPU')+`</div><div class="rl">${gpuSub()}</div>`+(gv(w,'spark')?spark(H.gpu,100,'var(--ok)'):'')}},
  'perf-disk':{n:'Disco di sistema',c:'Prestazioni PC',d:'Spazio usato del disco principale',s:'S',live:1,
   html:()=>S.disk==null?waiting:'<div class="rings">'+ring(S.disk,lvl(S.disk,'var(--ac3)'),Math.round(S.disk)+'%','Disco')+`</div><div class="rl">${(S.diskF||0).toFixed(0)} GB liberi</div>`},
  'perf-bars':{n:'Barre di carico',c:'Prestazioni PC',d:'CPU, RAM, GPU e disco in barre orizzontali',s:'M',live:1,
@@ -763,7 +771,7 @@ const REG={
   html:()=>'<div class="row"><button class="sq js-mute" aria-label="Muto">🔊</button><input type="range" min="0" max="100" class="js-vol" data-k="vol"><span class="pc js-volp">–</span></div>'},
  'brightness':{n:'Luminosità schermo',c:'Controlli',d:'Cursore della luminosità del monitor',s:'S',
   html:()=>'<div class="row"><span style="font-size:1.4rem">☀</span><input type="range" min="0" max="100" class="js-bri" data-k="bright"><span class="pc js-brip">–</span></div>'},
- 'media':{n:'Tasti media',c:'Controlli',d:'Precedente, play/pausa, successivo, volume',s:'M',
+ 'media':{n:'Musica (tasti media)',c:'Controlli',d:'Precedente, play/pausa, successivo, volume',s:'M',
   html:()=>'<div class="wk" style="grid-template-columns:repeat(6,1fr)">'+[['prev','⏮','Prec.'],['playpause','⏯','Play'],['next','⏭','Succ.'],['voldown','🔉','Vol −'],['mute','🔇','Muto'],['volup','🔊','Vol +']].map(k=>`<button class="key" data-key="${k[0]}"><span class="em">${k[1]}</span>${k[2]}</button>`).join('')+'</div>'},
  'shortcuts':{n:'Scorciatoie',c:'Controlli',d:'Le tue scorciatoie preferite',s:'M',op:[{k:'n',l:'Quante mostrare',t:'s',ch:[[3,'3'],[6,'6'],[9,'9'],[12,'12'],[18,'18']],d:6}],
   html:w=>'<div class="wk">'+(BT.slice(0,+gv(w,'n')).map((b,i)=>`<button class="key" data-i="${i}"><span class="em">${ico(b)}</span>${esc(b.l)}</button>`).join('')||'<div class="empty">Nessuna scorciatoia: aggiungile dalla scheda Tasti.</div>')+'</div>'},
@@ -824,8 +832,8 @@ Object.assign(REG,{
    for(let k=0;k<cap;k++){const b=items[k]&&items[k][0],i=items[k]&&items[k][1];h+=b?`<button class="key" data-i="${i}"><span class="em">${ico(b)}</span><span class="kl">${esc(b.l)}</span></button>`:'<button class="key empty" data-addsc aria-label="Aggiungi una scorciatoia"><span class="em">＋</span></button>'}
    return `<div class="skc"><div class="skg" style="--c:${c};--r:${r};--bs:${(+gv(w,'bs')||100)/100};--is:${(+gv(w,'is')||100)/100};--ts:${(+gv(w,'ts')||100)/100};gap:${+gv(w,'gp')>=0?+gv(w,'gp'):4}px">${h}</div></div>`}},
  'tile':{n:'Tasto grande',c:'Dashboard',d:'Un grande pulsante per aprire un programma, un sito o una scheda',
-  op:[{k:'act',l:'Azione',t:'a',d:'url~https://claude.ai'},{k:'ic',l:'Icona (emoji)',t:'t',d:'🤖'},{k:'lb',l:'Nome',t:'t',d:'Claude'}],
-  html:w=>`<button class="tile" data-act="${esc(gv(w,'act'))}"><span class="em">${esc(gv(w,'ic'))}</span><b>${esc(gv(w,'lb'))}</b></button>`},
+  op:[{k:'act',l:'Azione',t:'a',d:'url~https://claude.ai'},{k:'ic',l:'Icona (emoji)',t:'t',d:'🤖'},{k:'ia',l:'Icona originale di un programma',t:'g',d:''},{k:'lb',l:'Nome',t:'t',d:'Claude'}],
+  html:w=>`<button class="tile" data-act="${esc(gv(w,'act'))}"><span class="em">${ico({i:gv(w,'ia'),e:gv(w,'ic')})}</span><b>${esc(gv(w,'lb'))}</b></button>`},
  /* informazioni hardware (stile scheda tecnica) */
  'hw-os':{n:'Sistema operativo',c:'Informazioni PC',d:'Windows (edizione, versione e build corrette), nome PC, accensione',live:1,
   html:()=>{if(!HWD)return hwWait();const o=HWD.os||{};return hr('Sistema',na(o.name))+hr('Edizione',na(o.edition))+hr('Versione',na(o.version))+hr('Build',na(o.build))+hr('Architettura',na(o.arch))+hr('Nome PC',na(INFO.name))+hr('Acceso da',S.upS!=null?dur(S.upS):na(null))}},
@@ -840,7 +848,7 @@ Object.assign(REG,{
    (r.slots||[]).forEach((m,i)=>{h+=hr('Slot '+(i+1),na([m.gb?m.gb+' GB':null,mhz(m.mhz),m.maker].filter(Boolean).join(' · ')||null))});return h}},
  'hw-gpu':{n:'Scheda video',c:'Informazioni PC',d:'Nome, driver, risoluzione; uso e temperatura se disponibili',live:1,
   html:()=>{if(!HWD)return hwWait();const g=HWD.gpu||[];let h=g.length?g.map(x=>hr('Scheda',na(x.name))+hr('Driver',na(x.driver))+hr('Risoluzione',na(x.res?x.res+(x.hz?' @ '+x.hz+' Hz':''):null))).join('<div class="hsep"></div>'):hr('Scheda',na(null));
-   h+=hr('Uso',S.gpu!=null?Math.round(S.gpu)+' %':na(null))+hr('Temperatura',S.gpuT!=null?S.gpuT.toFixed(0)+' °C':na(null))+hr('Memoria video',S.gpuMT!=null?(S.gpuM/1024).toFixed(1)+' / '+(S.gpuMT/1024).toFixed(0)+' GB':na(null));return h}},
+   h+=hr('Uso',S.gpu!=null?Math.round(S.gpu)+' %':na(null))+hr('Temperatura',S.gpuT!=null?S.gpuT.toFixed(0)+' °C':na(null))+hr('Memoria video',S.gpuM!=null?gpuMem():na(null));return h}},
  'hw-disks':{n:'Archiviazione',c:'Informazioni PC',d:'Unità fisiche e spazio libero dei volumi',live:1,
   html:()=>{if(!HWD)return hwWait();const d=HWD.disks||[];let h=d.length?d.map(x=>hr(esc(x.model||'Unità'),na([x.gb?x.gb+' GB':null,x.type].filter(Boolean).join(' · ')||null))).join(''):hr('Unità',na(null));
    (S.disks||[]).forEach(v=>{h+=hr('Volume '+esc(v.d),v.f+' GB liberi di '+v.t+' GB ('+Math.round(100-v.p)+' % libero)')});return h}},
@@ -850,7 +858,7 @@ Object.assign(REG,{
  'st-ram':{n:'Stato · Memoria RAM',c:'Stato (dettaglio)',d:'Uso e grafico della memoria',live:1,
   html:()=>{const r=S.ram||0;return `<div class="big">${Math.round(r)}<small>%</small></div>${bar(r,r>90?'vh':r>75?'hi':'m')}${spark(H.ram,100,'var(--ac2)')}<div class="sub">${(S.ramU||0).toFixed(1)} di ${(S.ramT||0).toFixed(0)} GB</div>`}},
  'st-gpu':{n:'Stato · Scheda video',c:'Stato (dettaglio)',d:'Uso, temperatura e memoria video',live:1,
-  html:()=>S.gpu==null?(S.cpu==null?waiting:noGpu):`<div class="big">${Math.round(S.gpu)}<small>%</small></div>${bar(S.gpu)}${spark(H.gpu,100,'var(--ok)')}<div class="sub">${S.gpuT.toFixed(0)} °C · ${(S.gpuM/1024).toFixed(1)} di ${(S.gpuMT/1024).toFixed(0)} GB</div>`},
+  html:()=>S.gpu==null?(S.cpu==null?waiting:noGpu):`<div class="big">${Math.round(S.gpu)}<small>%</small></div>${bar(S.gpu)}${spark(H.gpu,100,'var(--ok)')}<div class="sub">${gpuSub()}</div>`},
  'st-net':{n:'Stato · Rete',c:'Stato (dettaglio)',d:'Scarico e invio con grafici',live:1,
   html:()=>{const d=spd(S.down||0);return `<div class="big">${d[0]}<small>${d[1]}</small></div>${spark(H.down,1024,'var(--ac2)')}<div class="sub">⬆ Invio ${spdT(S.up||0)}</div>${spark(H.up,1024,'var(--ac)')}`}},
  'st-disks':{n:'Stato · Dischi',c:'Stato (dettaglio)',d:'Spazio dei dischi',live:1,html:()=>REG.disks.html()},
@@ -858,12 +866,13 @@ Object.assign(REG,{
   html:()=>S.bat==null?'<div class="empty">Questo PC non ha una batteria.</div>':`<div class="big">${Math.round(S.bat)}<small>%</small></div>${bar(S.bat,S.bat<=15?'vh':'m')}<div class="sub">${S.plug?'In carica':'A batteria'}${S.batS?' · '+dur(S.batS)+' rimasti':''}</div>`},
  'st-proc':{n:'Stato · Programmi più attivi',c:'Stato (dettaglio)',d:'Chi usa più processore e memoria',live:1,html:()=>REG.processes.html()}
 });
-Object.assign(SZ,{'tile':[3,3],'hw-os':[6,3],'hw-system':[6,2],'hw-board':[6,2],'hw-cpu':[6,3],'hw-ram':[6,4],'hw-gpu':[6,3],'hw-disks':[6,3],'st-cpu':[6,6],'st-ram':[6,5],'st-gpu':[6,5],'st-net':[6,6],'st-disks':[6,4],'st-battery':[3,3],'st-proc':[6,5]});
+Object.assign(SZ,{'tile':[2,2],'hw-os':[6,3],'hw-system':[6,2],'hw-board':[6,2],'hw-cpu':[6,3],'hw-ram':[6,4],'hw-gpu':[6,3],'hw-disks':[6,3],'st-cpu':[6,6],'st-ram':[6,5],'st-gpu':[6,5],'st-net':[6,6],'st-disks':[6,4],'st-battery':[3,3],'st-proc':[6,5]});
 
 /* --- modello dei layout --- */
 const normW=w=>{if(w.w==null){w.w={S:3,M:6,L:12}[w.s]||6;w.h={1:3,2:5,3:7}[w.h]||w.h||3}delete w.s;w.o=w.o||{};return w};
-const mkw=(t,o)=>{const s=SZ[t]||[6,3];return {id:'w'+Math.random().toString(36).slice(2,8),t,w:s[0],h:s[1],o:Object.assign({},o||{})}};
+const mkw=(t,o,sz)=>{const s=sz||SZ[t]||[6,3];return {id:'w'+Math.random().toString(36).slice(2,8),t,w:s[0],h:s[1],o:Object.assign({},o||{})}};
 const DEF={
+ media:()=>[['volume',{},[12,1]],['media',{},[12,2]],['m-video',{},[12,3]],['mixer',{},[12,3]],['brightness',{},[12,1]]],
  home:()=>['clock-digital','info','perf-all','net','battery','volume','shortcuts','disks'],
  stato:()=>['st-cpu','st-ram','st-gpu','st-net','st-disks','st-battery','st-proc'],
  dash:()=>[['tile',{act:'url~https://claude.ai',ic:'🤖',lb:'Claude'}],['tile',{act:'url~https://chatgpt.com',ic:'💬',lb:'ChatGPT'}],['tile',{act:'app~ms-settings:',ic:'⚙',lb:'Impostazioni'}],['tile',{act:'app~explorer.exe',ic:'📁',lb:'Esplora file'}],'clock-digital','perf-bars','media','shortcuts']
@@ -875,14 +884,18 @@ function infoSt(){if(!UI.info||!UI.info.pages||!UI.info.pages.length)UI.info=DEF
 function layoutOf(b){
   if(b==='info')return infoSt().pages[infoSt().page].layout;
   UI.boards=UI.boards||{};
-  if(!UI.boards[b])UI.boards[b]=DEF[b]().map(d=>Array.isArray(d)?mkw(d[0],d[1]):mkw(d));
+  if(!UI.boards[b])UI.boards[b]=DEF[b]().map(d=>Array.isArray(d)?mkw(d[0],d[1],d[2]):mkw(d));
   return UI.boards[b];
 }
-const BOARDS=['home','stato','dash','info'];
-const GRID={home:'#hgrid',stato:'#sgrid',dash:'#dgrid',info:'#igrid'};
-function allLayouts(){const a=[];['home','stato','dash'].forEach(b=>a.push(layoutOf(b)));infoSt().pages.forEach(p=>a.push(p.layout));return a}
+Object.assign(REG,{
+ 'mixer':{n:'Mixer per programma',c:'Controlli',d:'Volume di ogni programma che sta riproducendo audio',s:'M',html:()=>'<div class="mixw"><div class="empty">Nessun programma sta riproducendo audio.</div></div>'},
+ 'm-video':{n:'Video, YouTube, browser e lettori',c:'Controlli',d:'Tasti da tastiera per lettori video e browser',s:'M',html:()=>'<div class="wk" style="grid-template-columns:repeat(4,1fr)">'+[['j','⏪','Indietro'],['space','⏸','Pausa'],['l','⏩','Avanti'],['f','⛶','Schermo intero'],['left','◀','Indietro 5 s'],['right','▶','Avanti 5 s'],['c','💬','Sottotitoli'],['m','🔇','Mute'],['esc','✕','Esci']].map(k=>`<button class="key" data-key="${k[0]}"><span class="em">${k[1]}</span>${k[2]}</button>`).join('')+'</div>'}});
+Object.assign(SZ,{'mixer':[12,3],'m-video':[12,3]});
+const BOARDS=['home','stato','dash','info','media'];
+const GRID={home:'#hgrid',stato:'#sgrid',dash:'#dgrid',info:'#igrid',media:'#mgrid'};
+function allLayouts(){const a=[];['home','stato','dash','media'].forEach(b=>a.push(layoutOf(b)));infoSt().pages.forEach(p=>a.push(p.layout));return a}
 function getW(id){for(const L of allLayouts()){const w=L.find(x=>x.id===id);if(w)return normW(w)}return null}
-const boardOfTab=()=>({home:'home',stato:'stato',dash:'dash',info:'info'})[tab];
+const boardOfTab=()=>({home:'home',stato:'stato',dash:'dash',info:'info',media:'media'})[tab];
 const tabHas=(...ts)=>{const b=boardOfTab();return b?layoutOf(b).some(w=>ts.includes(w.t)):false};
 const hasW=(...ts)=>allLayouts().some(L=>L.some(w=>ts.includes(w.t)));
 
@@ -892,7 +905,7 @@ const spanOf=w=>Math.max(1,Math.min(gcNow(),Math.round(w*gcNow()/12)));
 /* Dimensioni minime per evitare controlli sovrapposti o illeggibili. */
 const MIN_WIDGET={'volume':[2,1],'perf-all':[4,3],'perf-ram':[3,3],
  'perf-cpu':[3,3],'perf-gpu':[3,3],'perf-disk':[3,3],
- 'shortcuts':[3,3],'clock-digital':[3,2]};
+ 'shortcuts':[3,3],'clock-digital':[3,2],'tile':[2,2]};
 const validWidgetSize=(w,width,height)=>{
  const m=MIN_WIDGET[w.t]||[2,2];return width>=m[0]&&height>=m[1];
 };
@@ -1110,13 +1123,20 @@ function openOpts(w){
   const R=REG[w.t];
   sheet(`<div class="sh"><h3 style="margin:0">${esc(R.n)}</h3><button class="pill" data-close>Fatto</button></div>`+R.op.map(o=>
    o.t==='b'?`<div class="tg"><span>${esc(o.l)}</span><button class="sw ${gv(w,o.k)?'on':''}" data-ob="${o.k}"></button></div>`:
-   o.t==='p'?`<div class="tg"><span>${esc(o.l)}</span></div><div class="pkl">`+(BT.map((b,i)=>`<label class="pkr"><input type="checkbox" data-pk="${i}" ${String(gv(w,o.k)||'').split('|').includes(b.l)?'checked':''}><span class="pe">${ico(b)}</span><span>${esc(b.l)}</span></label>`).join('')||'<div class="sub">Crea prima delle scorciatoie nella scheda Tasti.</div>')+'</div>':
+   o.t==='g'?`<div class="tg"><span>${esc(o.l)}</span></div><div class="tg"><button class="pill" data-pickapp>🖥 Scegli un programma installato</button><button class="pill" data-clearic>Usa l'emoji</button></div>`:
+    o.t==='p'?`<div class="tg"><span>${esc(o.l)}</span></div><div class="tg"><button class="pill" data-pkadd>＋ Aggiungi scorciatoia</button><button class="pill" data-pkapps>🖥 Programmi installati</button></div><div class="pkl">`+(BT.map((b,i)=>`<div class="pkw"><label class="pkr"><input type="checkbox" data-pk="${i}" ${String(gv(w,o.k)||'').split('|').includes(b.l)?'checked':''}><span class="pe">${ico(b)}</span><span>${esc(b.l)}</span></label><button class="pkdel" data-pkdel="${i}" aria-label="Rimuovi scorciatoia">🗑</button></div>`).join('')||'<div class="sub">Crea prima delle scorciatoie nella scheda Tasti.</div>')+'</div>':
     o.t==='t'?`<div class="tg"><span>${esc(o.l)}</span><input class="oin" data-ot="${o.k}" maxlength="40" value="${esc(gv(w,o.k))}"></div>`:
    o.t==='a'?`<div class="tg"><span>${esc(o.l)}</span>${actSelect(gv(w,o.k),`data-oa="${o.k}"`)}</div>`:
    `<div class="tg"><span>${esc(o.l)}</span><select data-os="${o.k}">${o.ch.map(c=>`<option value="${esc(c[0])}" ${String(gv(w,o.k))===String(c[0])?'selected':''}>${esc(c[1])}</option>`).join('')}</select></div>`).join(''));
   const upd=()=>{const e=$(`.w[data-id="${w.id}"]`);if(e)fill(e,w);saveUi()};
   $('#sheet').onclick=e=>{
     if(e.target.id==='sheet'||e.target.closest('[data-close]')){closeSheet();return}
+    const dl=e.target.closest('[data-pkdel]');
+    if(dl){const i=+dl.dataset.pkdel,nm=BT[i]&&BT[i].l;if(nm!=null){BT.splice(i,1);const op=R.op.find(x=>x.t==='p');if(op)w.o[op.k]=String(gv(w,op.k)||'').split('|').filter(l=>l&&l!==nm).join('|');saveBt();drawBt();renderAll();saveUi();openOpts(w);toast('Rimossa: '+nm+' (puoi riaggiungerla dalla Libreria)')}return}
+    if(e.target.closest('[data-pkadd]')){const l=$('#lib');if(l)l.click();return}
+    if(e.target.closest('[data-pkapps]')){openApps();return}
+    if(e.target.closest('[data-pickapp]')){openApps(false,a=>{w.o.act='app~shell:AppsFolder\\'+a.id;w.o.lb=a.n;w.o.ia=a.id;saveUi();renderAll();openOpts(w)});return}
+    if(e.target.closest('[data-clearic]')){w.o.ia='';upd();toast('Icona: emoji');return}
     const b=e.target.closest('[data-ob]');if(b){w.o[b.dataset.ob]=!gv(w,b.dataset.ob);b.classList.toggle('on');upd()}};
   $('#sheet').onchange=e=>{
     const s=e.target.closest('[data-os]');if(s){const o=R.op.find(x=>x.k===s.dataset.os);w.o[o.k]=typeof o.d==='number'?+s.value:s.value;upd();return}
@@ -1200,7 +1220,7 @@ setInterval(()=>{if(!document.hidden)tickStats()},1500);
 async function tickHw(){
   try{const r=await api('/api/hw');HWERR=r.err||'';if(r.ready){HWD=r.data;refreshType('hw-os','hw-system','hw-board','hw-cpu','hw-ram','hw-gpu','hw-disks')}else HWD=null}catch(e){}
   setTimeout(tickHw,HWD?120000:4000)}
-(async()=>{await loadUi();$('#m-vol').innerHTML=volHtml();tickStats();try{INFO=await api('/api/info');renderChips();drawSettings()}catch(e){}loadBt();tickHw();tickAudio()})();
+(async()=>{await loadUi();tickStats();try{INFO=await api('/api/info');renderChips();drawSettings()}catch(e){}loadBt();tickHw();tickAudio()})();
 
 /* ---------- finestre ---------- */
 function drawWin(){
@@ -1247,7 +1267,7 @@ async function tickAudio(){
    if(volumeWriting||dragging)return;
    applyVol(a.v,a.m,ep0);
    $$('.js-bri').forEach(x=>{if(a.b!=null)x.value=a.b});$$('.js-brip').forEach(x=>x.textContent=a.b!=null?a.b:'n/d');
-   if(tab==='audio')$('#mix').innerHTML=a.apps.map(x=>`<div class="row"><span class="nm">${esc(x.n)}</span><input type="range" min="0" max="100" value="${x.v}" data-k="app" data-pid="${x.pid}"><span class="pc">${x.v}</span><button class="sq ${x.m?'on':''}" data-appmute="${x.pid}">${x.m?'🔇':'🔊'}</button></div>`).join('')||'<div class="empty">Nessun programma sta usando l\'audio.</div>';
+   $$('.mixw').forEach(m=>{if(dragging||m.matches(':active')||m.contains(document.activeElement))return;m.innerHTML=(a.apps.map(x=>`<div class="row"><span class="nm">${esc(x.n)}</span><input type="range" min="0" max="100" value="${x.v}" data-k="app" data-pid="${x.pid}"><span class="pc">${x.v}</span><button class="sq ${x.m?'on':''}" data-appmute="${x.pid}">${x.m?'🔇':'🔊'}</button></div>`).join('')||'<div class="empty">Nessun programma sta usando l\'audio.</div>')||'<div class="empty">Nessun programma sta riproducendo audio.</div>'});
   }catch(e){if(e instanceof TypeError)bad()}finally{tickAudio.busy=false}
 }
 setInterval(()=>{if(!document.hidden)tickAudio()},2000);
@@ -1354,7 +1374,7 @@ $('#nf').onsubmit=e=>{e.preventDefault();BT.push({l:$('#nl').value.trim(),e:$('#
  saveBt();drawBt();e.target.reset();hint()};
 /* --- Applicazioni installate su PC (anche Microsoft Store): scelta, icona originale, nome --- */
 let APPL=null;
-async function openApps(refresh){
+async function openApps(refresh,pick){
   sheet('<div class="sh"><h3 style="margin:0">Applicazioni installate su PC</h3><button class="pill" data-close>Fatto</button></div><input class="apq" id="apq" placeholder="Cerca per nome…" autocomplete="off"><div class="apl" id="apl"><div class="sub">Cerco i programmi installati sul PC… (la prima volta può volerci qualche secondo)</div></div>');
   const sh=$('#sheet');
   const draw=()=>{const q=($('#apq').value||'').trim().toLowerCase(),all=(APPL||[]).filter(a=>!q||a.n.toLowerCase().includes(q)),l=all.slice(0,30);
@@ -1362,7 +1382,7 @@ async function openApps(refresh){
     if(all.length>l.length)$('#apl').insertAdjacentHTML('beforeend','<div class="sub">Altri '+(all.length-l.length)+' programmi: scrivi il nome nel campo di ricerca.</div>')};
   sh.onclick=e=>{
     if(e.target.id==='sheet'||e.target.closest('[data-close]')){closeSheet();return}
-    const r=e.target.closest('[data-ap]');if(r){const a=(APPL||[]).find(x=>x.id===r.dataset.ap);if(a)addApp(a)}};
+    const r=e.target.closest('[data-ap]');if(r){const a=(APPL||[]).find(x=>x.id===r.dataset.ap);if(a){if(pick){closeSheet();pick(a)}else addApp(a)}}};
   sh.oninput=e=>{if(e.target.id==='apq')draw()};
   if(!APPL||refresh){
     try{const r=await api('/api/apps'+(refresh?'?refresh=1':''));ok();
@@ -1423,6 +1443,90 @@ document.addEventListener('click',async e=>{
    sheet(`<div class="sh"><h3 style="margin:0">${lc.dataset.lic==='license.txt'?'Licenza GNU GPL v3.0':'Componenti di terze parti'}</h3><button class="pill" data-close>Chiudi</button></div><pre class="lic">${esc(t||'Testo non disponibile.')}</pre>`)}
 });
 document.addEventListener('change',e=>{const n=e.target.closest('[data-sgn]');if(n){const w=homeSc();if(w){w.o.n=+n.value;refreshType('shortcuts');saveUi()}}});
+
+/* ---------- backup e ripristino delle impostazioni ---------- */
+(function(){
+ const BK_APP='RYGER-NEXUS-BACKUP';
+ const pad=n=>String(n).padStart(2,'0');
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ const when=iso=>{const d=new Date(iso);return isNaN(d)?'data sconosciuta':pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+ async function settle(){
+  /* porta sul PC le modifiche non ancora salvate, così il backup è completo */
+  if(svT||uiDirty){clearTimeout(svT);svT=null;await flushUi()}
+  for(let i=0;i<30&&uiSaving;i++)await wait(100);
+ }
+ async function build(){
+  await settle();
+  const u=await api('/api/ui');delete u._revision;
+  const b=await api('/api/buttons');
+  const d=new Date();
+  return {app:BK_APP,formato:1,creato:d.toISOString(),
+   programma:(typeof INFO!=='undefined'&&INFO&&INFO.ver)||'',
+   nome_file:'RYGER-NEXUS-backup-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())+'.json',
+   ui:u,bottoni:Array.isArray(b)?b:[]};
+ }
+ function parse(txt){
+  let d;try{d=JSON.parse(String(txt||'').replace(/^\uFEFF/,'').trim())}catch(e){throw new Error('Il testo non è un backup leggibile.')}
+  if(!d||d.app!==BK_APP||!d.ui||typeof d.ui!=='object'||Array.isArray(d.ui))throw new Error('Questo non è un backup di RYGER NEXUS.');
+  if(d.bottoni!=null&&!Array.isArray(d.bottoni))throw new Error('Il backup è danneggiato (bottoni).');
+  d.bottoni=(d.bottoni||[]).filter(x=>x&&typeof x==='object'&&!Array.isArray(x));
+  return d;
+ }
+ function download(text,name){
+  const u=URL.createObjectURL(new Blob([text],{type:'application/json'})),a=document.createElement('a');
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),5000);
+ }
+ function copyTxt(){
+  const t=$('#bk-txt');if(!t)return;
+  const fallback=()=>{let ok=false;try{t.focus();t.select();t.setSelectionRange(0,t.value.length);ok=document.execCommand('copy')}catch(e){}
+   toast(ok?'Testo copiato':'Tieni premuto sul testo e scegli Copia')};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t.value).then(()=>toast('Testo copiato'),fallback);else fallback();
+ }
+ async function doSave(){
+  let d;try{d=await build()}catch(e){toast('Backup non riuscito: '+e.message);return}
+  const text=JSON.stringify(d,null,1);
+  if(!A){try{download(text,d.nome_file)}catch(e){}}
+  sheet(`<div class="sh"><h3 style="margin:0">Backup pronto</h3><button class="pill" data-close>Chiudi</button></div>
+   <div class="sub" style="margin:0 0 8px">${A?'Su questo dispositivo il backup si salva come testo: premi «Copia testo» e incollalo in un file o in una nota che conservi.':'Il file <b>'+esc(d.nome_file)+'</b> è stato scaricato (di solito nella cartella Download). Se non lo trovi, usa «Copia testo» o «Scarica di nuovo».'}</div>
+   <textarea id="bk-txt" class="note" readonly style="height:130px;min-height:130px;width:100%"></textarea>
+   <div class="btns" style="grid-template-columns:${A?'1fr':'1fr 1fr'}"><button class="btn pri" id="bk-copy">Copia testo</button>${A?'':'<button class="btn sec" id="bk-again">Scarica di nuovo</button>'}</div>`);
+  $('#bk-txt').value=text;
+  $('#bk-copy').onclick=copyTxt;
+  const ag=$('#bk-again');if(ag)ag.onclick=()=>download(text,d.nome_file);
+ }
+ async function doRestore(d){
+  if(!await ask('Ripristinare il backup del '+when(d.creato)+'? Le impostazioni attuali (Home, widget, blocco note, Media, dock, colori, bottoni) verranno sostituite. Se vuoi tenerle, fai prima un backup.','Ripristina'))return;
+  try{
+   try{editing=null}catch(e){}
+   clearTimeout(svT);svT=null;uiDirty=false;
+   for(let i=0;i<30&&uiSaving;i++)await wait(100);
+   await api('/api/ui',d.ui);
+   if(d.bottoni.length||Array.isArray(d.bottoni))await api('/api/buttons',d.bottoni);
+   await loadUi();loadBt();
+   toast('Impostazioni ripristinate');
+  }catch(e){toast('Ripristino non riuscito: '+e.message)}
+ }
+ function openRestore(){
+  sheet(`<div class="sh"><h3 style="margin:0">Ripristina backup</h3><button class="pill" data-close>Chiudi</button></div>
+   ${A?'':'<div class="sub" style="margin:0 0 6px">Scegli il file di backup (.json):</div><input type="file" id="bk-file" accept=".json,application/json" style="width:100%;margin-bottom:10px">'}
+   <div class="sub" style="margin:0 0 6px">${A?'Incolla qui il testo del backup:':'Oppure incolla qui il testo del backup:'}</div>
+   <textarea id="bk-txt" class="note" style="height:110px;min-height:110px;width:100%" placeholder="Incolla qui il backup…"></textarea>
+   <div id="bk-err" class="sub" style="color:var(--ac2)"></div>
+   <button class="btn pri" id="bk-go" style="width:100%;margin-top:6px">Ripristina dal testo</button>`);
+  const err=m=>{$('#bk-err').textContent=m||''};
+  const go2=txt=>{let d;try{d=parse(txt)}catch(e){err(e.message);return}closeSheet();doRestore(d)};
+  $('#bk-go').onclick=()=>go2($('#bk-txt').value);
+  const f=$('#bk-file');
+  if(f)f.onchange=()=>{const fl=f.files&&f.files[0];if(!fl)return;
+   if(fl.size>5*1024*1024){err('Il file è troppo grande per essere un backup.');return}
+   const r=new FileReader();r.onload=()=>go2(r.result);r.onerror=()=>err('Non riesco a leggere il file.');r.readAsText(fl)};
+ }
+ document.addEventListener('click',e=>{
+  if(e.target.closest('#b-bk-save')){doSave();return}
+  if(e.target.closest('#b-bk-load')){openRestore();return}
+ });
+})();
 
 </script>
 </body>
