@@ -1358,7 +1358,8 @@ async function loadBt(){try{BT=await api('/api/buttons');ok();drawBt()}catch(e){
 function drawBt(){
  $('#bt').innerHTML=BT.map((b,i)=>`<button class="key" data-i="${i}"><span class="em">${ico(b)}</span>${esc(b.l)}${edit?`<u data-del="${i}">✕</u>`:''}</button>`).join('')||'<div class="empty">Nessuna scorciatoia. Apri la Libreria o premi Modifica per aggiungerne.</div>';
  refreshType('shortcuts')}
-const saveBt=()=>api('/api/buttons',BT).then(ok).catch(bad);
+let btStamp=0;
+const saveBt=()=>{btStamp=Date.now();return api('/api/buttons',BT).then(ok).catch(bad)};
 async function runBtn(i){
  const b=BT[i];if(!b)return;
  const conf={restart:'Riavviare il PC tra 15 secondi?',shutdown:'Spegnere il PC tra 15 secondi?',logoff:'Disconnettere l’utente dal PC?',sleep:'Mettere il PC in sospensione?'};
@@ -1526,6 +1527,24 @@ document.addEventListener('change',e=>{const n=e.target.closest('[data-sgn]');if
   if(e.target.closest('#b-bk-save')){doSave();return}
   if(e.target.closest('#b-bk-load')){openRestore();return}
  });
+})();
+
+/* ---------- scorciatoie: la lista resta allineata tra PC e tablet ---------- */
+(function(){
+ let busy=false;
+ async function syncBt(){
+  if(busy||document.hidden||!T)return;
+  if(typeof edit!=='undefined'&&edit)return;
+  const sh=$('#sheet');if(sh&&!sh.hidden)return;
+  if(Date.now()-btStamp<6000)return;
+  busy=true;
+  try{
+   const b=await api('/api/buttons');
+   if(Array.isArray(b)&&Date.now()-btStamp>=6000&&JSON.stringify(b)!==JSON.stringify(BT)){BT=b;drawBt()}
+  }catch(e){}finally{busy=false}
+ }
+ setInterval(syncBt,3000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncBt()});
 })();
 
 </script>
