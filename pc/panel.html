@@ -338,6 +338,16 @@ img.ai{width:1.15em;height:1.15em;object-fit:contain;vertical-align:middle;point
 .apr{display:flex;align-items:center;gap:12px;padding:8px 10px;border:1px solid var(--ln);background:var(--sf);text-align:left;width:100%;min-height:52px}
 .apr .pe{font-size:1.6rem;width:34px;text-align:center;flex-shrink:0}.apr .pe img.ai{width:32px;height:32px}.apr b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 .apr small{color:var(--mu)}.apq{width:100%;padding:12px;font-size:1rem;background:var(--sf);border:1px solid var(--ln);color:var(--tx)}
+/* v3.2.1: cronometro leggibile; scorciatoie che non vengono più tagliate sugli schermi bassi */
+.swd{white-space:nowrap;font-variant-numeric:tabular-nums;width:auto;height:auto;line-height:1.1}
+.skg{height:100%;min-height:0;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));grid-template-rows:repeat(var(--r,2),minmax(calc(30px*var(--bs,1)),1fr))}
+.skg .key{min-height:calc(30px*var(--bs,1));min-width:0;overflow:hidden}
+.skg .key .em{line-height:1}
+/* ogni pulsante misura le proprie dimensioni: icona e testo si adattano alla cella; se la cella è bassa il testo sparisce e resta l'icona */
+.skg .key{container-type:size;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px}
+.skg .key .em{font-size:calc(clamp(.8rem,46cqh,2.2rem)*var(--is,1));line-height:1}
+.skg .key .kl{font-size:calc(clamp(.55rem,16cqh,.85rem)*var(--ts,1));line-height:1.1}
+@container (max-height:36px){.skg .key .kl{display:none}}
 </style>
 </head>
 <body>
@@ -707,9 +717,9 @@ const REG={
    let h=`<div class="cm">${d.toLocaleDateString('it-IT',{month:'long',year:'numeric'})}</div><div class="cg">`+['L','M','M','G','V','S','D'].map(x=>`<span class="ch">${x}</span>`).join('');
    for(let i=0;i<first;i++)h+='<span></span>';for(let i=1;i<=n;i++)h+=`<span class="${i===d.getDate()?'td':''}">${i}</span>`;c.innerHTML=h+'</div>'}},
  'stopwatch':{n:'Cronometro',c:'Orologi',d:'Avvia, ferma e azzera',s:'S',fast:1,clk:1,
-  html:()=>'<div class="big swt">00:00.0</div><div class="btns" style="grid-template-columns:1fr 1fr"><button class="btn pri" data-sw="go">Avvia</button><button class="btn" data-sw="reset">Azzera</button></div>',
+  html:()=>'<div class="big swd">00:00.0</div><div class="btns" style="grid-template-columns:1fr 1fr"><button class="btn pri" data-sw="go">Avvia</button><button class="btn" data-sw="reset">Azzera</button></div>',
   upd:(el,w)=>{const s=STW[w.id]||(STW[w.id]={run:false,t0:0,acc:0});const ms=s.acc+(s.run?Date.now()-s.t0:0),m=Math.floor(ms/60000),sec=Math.floor(ms/1000)%60,t=Math.floor(ms/100)%10;
-   const a=el.querySelector('.swt');if(a)a.textContent=String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')+'.'+t;const b=el.querySelector('[data-sw=go]');if(b)b.textContent=s.run?'Pausa':'Avvia'}},
+   const a=el.querySelector('.swd');if(a)a.textContent=String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')+'.'+t;const b=el.querySelector('[data-sw=go]');if(b)b.textContent=s.run?'Pausa':'Avvia'}},
  /* --- prestazioni del PC --- */
  'perf-all':{n:'Prestazioni (insieme)',c:'Prestazioni PC',d:'CPU, RAM, scheda video e disco in cerchi',s:'M',live:1,op:[{k:'spark',l:'Grafico CPU sotto',t:'b',d:true}],
   html:w=>{const c=S.cpu||0,r=S.ram||0;let h='<div class="rings">'+ring(c,lvl(c,'var(--ac)'),Math.round(c)+'%','CPU')+ring(r,lvl(r,'var(--ac2)'),Math.round(r)+'%','RAM');

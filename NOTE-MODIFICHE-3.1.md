@@ -52,3 +52,10 @@ adb) e Android. Chiudi PhoneBox mentre provi, perché usa lo stesso adb.
 - **Applicazioni installate su PC** (Tasti → Libreria): elenco dei programmi del menu Start, anche Microsoft Store
   (es. JW Library), con ricerca, icona originale, nome modificabile (o emoji a tua scelta). Si avviano con
   `shell:AppsFolder\<ID>`. L'elenco e le icone si leggono solo quando apri la categoria e restano in memoria.
+
+# 3.2.1 — cronometro e scorciatoie sul tablet
+- **Cronometro:** il nome della classe CSS del tempo era lo stesso dei riquadri colore delle impostazioni (28×28 px):
+  il tempo veniva schiacciato e andava a capo cifra per cifra. Ora ha una classe sua e si legge bene.
+- **Scorciatoie:** ogni pulsante adatta icona e testo alla propria cella e le righe si restringono per entrare
+  nell'altezza del widget (prima avevano un minimo di 64 px e l'ultima riga veniva tagliata sugli schermi più bassi).
+  Se la cella è molto bassa (<36 px) resta solo l'icona.
