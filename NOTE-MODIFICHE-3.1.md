@@ -59,3 +59,21 @@ adb) e Android. Chiudi PhoneBox mentre provi, perché usa lo stesso adb.
 - **Scorciatoie:** ogni pulsante adatta icona e testo alla propria cella e le righe si restringono per entrare
   nell'altezza del widget (prima avevano un minimo di 64 px e l'ultima riga veniva tagliata sugli schermi più bassi).
   Se la cella è molto bassa (<36 px) resta solo l'icona.
+
+# 3.3.0 — icone, cestino, GPU integrata, scheda Media unica
+- **Icone delle scorciatoie:** una regola del tema (più specifica della mia) fissava la dimensione in base alla larghezza
+  del widget e ignorava la tua scelta: ora «Dimensione delle icone» funziona davvero (50–220%).
+- **Cestino:** nelle opzioni del widget Scorciatoie ogni riga ha un 🗑 per rimuoverla; in alto «＋ Aggiungi scorciatoia»
+  e «🖥 Programmi installati». Le spunte scelgono quali mostrare e in che ordine.
+- **Tasto grande (Dashboard):** «Icona originale di un programma» → scegli dall'elenco dei programmi installati
+  (nome, azione e icona si compilano da soli); «Usa l'emoji» per tornare all'emoji.
+- **Scheda video integrata (Intel/AMD):** uso % e memoria video in uso dai contatori GPU di Windows (WMI, uguali in tutte
+  le lingue); compare nel box Scheda video, in Stato e in Info PC. Con NVIDIA resta nvidia-smi (anche temperatura e
+  memoria totale). Le integrate non espongono la temperatura: resta «non disponibile».
+- **Scheda Media unica e personalizzabile:** Audio e Media sono unite. Volume a tutta riga, Musica (6 tasti su una riga),
+  Video/YouTube/browser, Mixer per programma, Luminosità: ogni blocco si sposta e ridimensiona con «Personalizza».
+- **Orologio analogico e calendario:** si adattano allo spazio (compressi, non tagliati).
+
+# 3.3.1 — Tasto grande più compatto
+- Il «Tasto grande» si aggiunge già in 2×2 (prima 3×3) e la dimensione minima è 2 colonne × 2 righe; icona e nome
+  si adattano allo spazio (nome troncato con «…» se non entra).

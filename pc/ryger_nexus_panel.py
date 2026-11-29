@@ -88,7 +88,7 @@ EXTRA_BUTTONS = [
 ]
 TAB_KEYS = ["home", "stato", "info", "dash", "finestre", "audio", "media", "mouse", "tasti", "telefono"]
 COLOR_KEYS = ["bg", "side", "top", "card", "ac", "ac2", "tx"]
-BOARDS = ("home", "stato", "dash")
+BOARDS = ("home", "stato", "dash", "media")
 DEFAULT_UI = {
     "theme": "dark", "glow": True, "scale": "m",
     "tabs": {k: True for k in TAB_KEYS},
@@ -656,6 +656,53 @@ def _cpu_temp_acpi():
     return _ACPI["v"]
 
 
+_GPUG = {"fail": 0}
+_PS_GPU = r"""
+$ErrorActionPreference='SilentlyContinue'
+[Console]::OutputEncoding=[System.Text.Encoding]::UTF8
+$e=@(Get-CimInstance Win32_PerfFormattedData_GPUPerformanceCounters_GPUEngine | Select-Object Name,UtilizationPercentage)
+$m=@(Get-CimInstance Win32_PerfFormattedData_GPUPerformanceCounters_GPUAdapterMemory | Select-Object Name,DedicatedUsage,SharedUsage)
+ConvertTo-Json -Compress -InputObject @{e=$e;m=$m}
+"""
+
+
+def gpu_generic():
+    """Schede video integrate (Intel, AMD…): uso % e memoria in uso dai contatori GPU di Windows, letti via WMI
+    (i nomi delle classi WMI sono uguali in tutte le lingue di Windows). Se non ci sono, dopo 3 tentativi smette."""
+    if os.name != "nt" or _GPUG["fail"] >= 3:
+        return {}
+    try:
+        r = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command",
+                            _PS_GPU], capture_output=True, timeout=25, creationflags=NOWIN)
+        d = json.loads(r.stdout.decode("utf-8", "replace").strip() or "{}")
+        eng, mem = d.get("e") or [], d.get("m") or []
+        eng = [eng] if isinstance(eng, dict) else eng
+        mem = [mem] if isinstance(mem, dict) else mem
+        util, used = {}, {}
+        for x in eng:
+            m = re.search(r"luid_(0x[0-9A-Fa-f]+_0x[0-9A-Fa-f]+).*engtype_(\w+)", str(x.get("Name", "")))
+            if m:
+                u = util.setdefault(m.group(1), {})
+                u[m.group(2)] = u.get(m.group(2), 0.0) + float(x.get("UtilizationPercentage") or 0)
+        for x in mem:
+            m = re.search(r"luid_(0x[0-9A-Fa-f]+_0x[0-9A-Fa-f]+)", str(x.get("Name", "")))
+            if m:
+                used[m.group(1)] = (float(x.get("DedicatedUsage") or 0) + float(x.get("SharedUsage") or 0)) / 1048576.0
+        ids = set(util) | set(used)
+        if not ids:
+            _GPUG["fail"] += 1
+            return {}
+        best = max(ids, key=lambda k: (max(util.get(k, {}).values() or [0]), used.get(k, 0)))
+        _GPUG["fail"] = 0
+        out = {"gpu": round(min(100.0, max(util.get(best, {}).values() or [0])), 1)}
+        if best in used:
+            out["gpuM"] = round(used[best])   # MB in uso (per le integrate il totale non è definito)
+        return out
+    except Exception:
+        _GPUG["fail"] += 1
+        return {}
+
+
 def read_temps():
     t = {}
     v = _cpu_temp_acpi()
@@ -669,6 +716,8 @@ def read_temps():
             t.update(gpuT=float(a[0]), gpu=float(a[1]), gpuM=float(a[2]), gpuMT=float(a[3]))
         except Exception:
             pass
+    if "gpu" not in t:
+        t.update(gpu_generic())
     disks = []
     try:
         for p in psutil.disk_partitions(all=False):
