@@ -366,6 +366,18 @@ img.ai{width:1.15em;height:1.15em;object-fit:contain;vertical-align:middle;point
 .tile{min-width:0;min-height:0;padding:2px;overflow:hidden}
 .bgrid>.w .tile .em{font-size:clamp(1rem,min(30cqw,34cqh),2.6rem)}
 .bgrid>.w .tile b{font-size:clamp(.55rem,min(11cqw,14cqh),.95rem);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.1}
+
+/* ===== Cerchi adattabili: riempiono tutto lo spazio libero del widget ===== */
+.bgrid>.w .bd:has(>.rings){display:flex;flex-direction:column;overflow:hidden}
+.bgrid>.w .bd>.rings{flex:1 1 0;min-height:24px;min-width:0;flex-wrap:nowrap;align-items:stretch;justify-content:space-evenly;gap:clamp(2px,1cqw,8px);container-type:size}
+.bgrid>.w .bd>.rings>div{flex:1 1 0;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.bgrid>.w .bd>.rings .rg{flex:none;width:min(100%,100cqh);height:auto;aspect-ratio:1/1}
+.bgrid>.w .bd>.rings .rv b{font-size:clamp(7px,24cqmin,140px)}
+.bgrid>.w .bd>.rings .rv small{font-size:clamp(5px,10.5cqmin,44px)}
+.bgrid>.w .bd:has(>.rings)>:not(.rings){flex:0 0 auto}
+.bgrid>.w .bd:has(>.rings)>.rl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(.5rem,min(4cqw,9cqh),1rem)}
+.bgrid>.w .bd:has(>.rings)>.spark{height:clamp(14px,20cqh,64px);margin-top:clamp(2px,1cqh,8px)}
+.bgrid>.w .bd:has(>.rings)>.cores{height:clamp(16px,16cqh,60px)!important}
 </style>
 </head>
 <body>
@@ -903,8 +915,8 @@ const hasW=(...ts)=>allLayouts().some(L=>L.some(w=>ts.includes(w.t)));
 function gcNow(){const W=window.innerWidth;return W>=700?12:W>=560?8:1}
 const spanOf=w=>Math.max(1,Math.min(gcNow(),Math.round(w*gcNow()/12)));
 /* Dimensioni minime per evitare controlli sovrapposti o illeggibili. */
-const MIN_WIDGET={'volume':[2,1],'perf-all':[4,3],'perf-ram':[3,3],
- 'perf-cpu':[3,3],'perf-gpu':[3,3],'perf-disk':[3,3],
+const MIN_WIDGET={'volume':[2,1],'perf-all':[2,2],'perf-ram':[2,2],
+ 'perf-cpu':[2,2],'perf-gpu':[2,2],'perf-disk':[2,2],
  'shortcuts':[3,3],'clock-digital':[3,2],'tile':[2,2]};
 const validWidgetSize=(w,width,height)=>{
  const m=MIN_WIDGET[w.t]||[2,2];return width>=m[0]&&height>=m[1];
