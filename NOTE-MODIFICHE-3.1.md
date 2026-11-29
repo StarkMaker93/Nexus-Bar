@@ -36,3 +36,19 @@ dal suo comportamento sono state prese solo le soluzioni ai problemi di funziona
 ## Da verificare sul tuo PC e sul tablet
 Provato qui: server, API, pannello e widget in un browser. **Non provati**: Windows (audio, finestre, firewall,
 adb) e Android. Chiudi PhoneBox mentre provi, perché usa lo stesso adb.
+
+---
+
+# 3.2.0 — solo estetica e piccole migliorie (collegamento, video e prestazioni NON toccati)
+
+- **Schermo intero (Android):** il pannello ora riempie tutto il display, anche sotto la barra di stato e ai lati della
+  fotocamera (prima restava una fascia vuota in alto sul tablet e fasce vuote sul telefono). Pulsante «⛶» accanto
+  all'ingranaggio per attivarlo/disattivarlo in qualsiasi momento.
+- **Crash in Personalizza:** causa probabile = il motore web (WebView) del tablet datato che esaurisce la memoria; senza
+  gestione l'app intera si chiudeva e ripartiva. Ora l'app lo rileva e ricrea la schermata e si ricollega da sola, e il
+  ridimensionamento dei widget fa un solo ricalcolo per fotogramma (prima decine al secondo).
+- **Scorciatoie nella Home** (opzioni del widget, ingranaggio): scegli quali mostrare (spunte), dimensione di pulsanti,
+  icone e testo separatamente (50–220%), spaziatura. Gli spazi vuoti «＋» aprono la libreria.
+- **Applicazioni installate su PC** (Tasti → Libreria): elenco dei programmi del menu Start, anche Microsoft Store
+  (es. JW Library), con ricerca, icona originale, nome modificabile (o emoji a tua scelta). Si avviano con
+  `shell:AppsFolder\<ID>`. L'elenco e le icone si leggono solo quando apri la categoria e restano in memoria.

@@ -26,7 +26,7 @@ import threading
 import time
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 import psutil
 
@@ -910,6 +910,160 @@ def run_sys(v):
         raise ValueError("azione di sistema sconosciuta")
 
 
+# ---------------------------------------------------------------------------------------------------------
+# Applicazioni installate (anche Microsoft Store / UWP / MSIX) per creare scorciatoie senza cercare percorsi.
+# Si avviano con «shell:AppsFolder\<AppID>», che funziona per qualunque app che compare nel menu Start.
+# Tutto viene letto solo quando serve (apertura della categoria) e tenuto in cache: non pesa sul resto.
+APPS = {"t": 0.0, "list": None, "loc": {}}
+APP_LOCK = threading.Lock()
+ICON_CACHE = {}
+ICON_SEM = threading.Semaphore(2)  # al massimo 2 estrazioni di icone insieme: non pesa sul PC
+_PS_APPS = r"""
+$ErrorActionPreference='SilentlyContinue'
+[Console]::OutputEncoding=[System.Text.Encoding]::UTF8
+$pk=@{}
+Get-AppxPackage | ForEach-Object { $pk[$_.PackageFamilyName]=$_.InstallLocation }
+$r=@(Get-StartApps | ForEach-Object { $id=[string]$_.AppID; $loc=''; if($id -match '^([^!]+)!'){ $loc=[string]$pk[$Matches[1]] }; [pscustomobject]@{n=[string]$_.Name;id=$id;loc=$loc} })
+ConvertTo-Json -InputObject $r -Compress
+"""
+_PS_ICON = r"""
+$ErrorActionPreference='Stop'
+Add-Type -AssemblyName System.Drawing
+$i=[System.Drawing.Icon]::ExtractAssociatedIcon($env:RYGER_ICON_PATH)
+$m=New-Object IO.MemoryStream
+$i.ToBitmap().Save($m,[System.Drawing.Imaging.ImageFormat]::Png)
+[Convert]::ToBase64String($m.ToArray())
+"""
+_KNOWN = {"{6D809377-6AF0-444B-8957-A3773F02200E}": ("ProgramFiles", ""),
+          "{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}": ("ProgramFiles(x86)", ""),
+          "{905E63B6-C1BF-494E-B29C-65B732D3D21A}": ("ProgramFiles", ""),
+          "{F38BF404-1D43-42F2-9305-67DE0B28FC23}": ("SystemRoot", ""),
+          "{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}": ("SystemRoot", "System32"),
+          "{D65231B0-B2F1-4857-A4CE-A8E7C6EA7D27}": ("SystemRoot", "SysWOW64")}
+
+
+def apps_list(force=False):
+    """[(nome, id)] dei programmi del menu Start (tradizionali + Store). Restituisce (elenco, errore)."""
+    if os.name != "nt":
+        return [], "L'elenco delle applicazioni si legge solo su Windows."
+    with APP_LOCK:
+        if APPS["list"] is not None and not force and time.time() - APPS["t"] < 600:
+            return APPS["list"], ""
+        try:
+            r = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass",
+                                "-Command", _PS_APPS], capture_output=True, timeout=60, creationflags=NOWIN)
+            txt = r.stdout.decode("utf-8", "replace").strip()
+            data = json.loads(txt) if txt else []
+            if isinstance(data, dict):
+                data = [data]
+            out, seen = [], set()
+            for a in data:
+                aid, name = str(a.get("id") or ""), str(a.get("n") or "").strip()
+                if not aid or not name or aid in seen:
+                    continue
+                seen.add(aid)
+                out.append({"n": name[:60], "id": aid[:300]})
+                APPS["loc"][aid] = str(a.get("loc") or "")
+            out.sort(key=lambda a: a["n"].lower())
+            APPS["list"], APPS["t"] = out, time.time()
+            return out, ""
+        except Exception as e:
+            return [], "Non riesco a leggere l'elenco dei programmi: %s" % e
+
+
+def _png96(raw):
+    from io import BytesIO
+    from PIL import Image
+    im = Image.open(BytesIO(raw)).convert("RGBA")
+    im.thumbnail((96, 96))
+    b = BytesIO()
+    im.save(b, "PNG")
+    return b.getvalue()
+
+
+def _uwp_icon(loc):
+    import glob
+    import xml.etree.ElementTree as ET
+    root = ET.parse(os.path.join(loc, "AppxManifest.xml")).getroot()
+    logo = ""
+    for el in root.iter():
+        if el.tag.split("}")[-1] == "VisualElements":
+            logo = el.get("Square44x44Logo") or el.get("Square150x150Logo") or el.get("SmallLogo") or ""
+            break
+    if not logo:
+        return None
+    base, ext = os.path.splitext(os.path.join(loc, logo.replace("/", os.sep)))
+    cands = glob.glob(glob.escape(base) + "*.png")
+
+    def score(f):
+        n, sc = os.path.basename(f).lower(), 0
+        m = re.search(r"targetsize-(\d+)", n)
+        if m:
+            sc += 50 - abs(int(m.group(1)) - 64) / 4.0   # meglio le versioni vicine a 64 px
+        elif "scale-200" in n:
+            sc += 30
+        elif "scale-100" in n:
+            sc += 20
+        if "altform-unplated" in n and "lightunplated" not in n:
+            sc += 5
+        if "contrast" in n or "lightunplated" in n:
+            sc -= 40
+        return sc
+    cands.sort(key=score, reverse=True)
+    for f in cands[:3]:
+        try:
+            with open(f, "rb") as fh:
+                return _png96(fh.read())
+        except Exception:
+            continue
+    return None
+
+
+def _classic_path(aid):
+    m = re.match(r"^(\{[0-9A-Fa-f-]{36}\})[\\/](.*)$", aid)
+    if m:
+        k = _KNOWN.get(m.group(1).upper())
+        if not k or not os.environ.get(k[0]):
+            return None
+        return os.path.join(os.environ[k[0]], k[1], m.group(2)) if k[1] else os.path.join(os.environ[k[0]], m.group(2))
+    return aid if re.match(r"^[A-Za-z]:\\", aid) else None
+
+
+def app_icon(aid):
+    """Icona originale (PNG 96 px) di un programma dell'elenco, oppure None. Solo per id presenti nell'elenco."""
+    if os.name != "nt":
+        return None
+    if APPS["list"] is None:
+        apps_list()
+    if aid not in APPS["loc"]:
+        return None
+    if aid in ICON_CACHE:
+        return ICON_CACHE[aid]
+    png = None
+    try:
+        loc = APPS["loc"][aid]
+        if loc:
+            png = _uwp_icon(loc)
+        else:
+            path = _classic_path(aid)
+            if path and os.path.exists(path):
+                env = dict(os.environ, RYGER_ICON_PATH=path)
+                with ICON_SEM:
+                    r = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass",
+                                        "-Command", _PS_ICON], capture_output=True, timeout=20, env=env,
+                                       creationflags=NOWIN)
+                import base64
+                b64 = r.stdout.decode("ascii", "ignore").strip()
+                if b64:
+                    png = _png96(base64.b64decode(b64))
+    except Exception:
+        png = None
+    if len(ICON_CACHE) > 400:
+        ICON_CACHE.clear()
+    ICON_CACHE[aid] = png
+    return png
+
+
 def run_button(b):
     t, v = b.get("t"), b.get("v", "")
     if t == "sys":
@@ -1141,6 +1295,14 @@ class Handler(BaseHTTPRequestHandler):
             if p == "/api/windows":
                 lst, err = list_windows()
                 return self.send(200, {"list": lst, "err": err})
+            if p == "/api/apps":
+                lst, err = apps_list(force="refresh=1" in urlparse(self.path).query)
+                return self.send(200, {"list": lst, "err": err})
+            if p == "/api/appicon":
+                png = app_icon((parse_qs(urlparse(self.path).query).get("id") or [""])[0])
+                if png:
+                    return self.send(200, png, "image/png")
+                return self.send(404, {"err": "nessuna icona"})
             if p == "/api/buttons":
                 return self.send(200, CFG["bottoni"])
             if p == "/api/ui":
@@ -1164,7 +1326,7 @@ class Handler(BaseHTTPRequestHandler):
             elif p == "/api/buttons":
                 CFG["bottoni"] = [{"l": str(b.get("l", ""))[:40], "e": str(b.get("e", ""))[:4],
                                    "t": b.get("t", "keys") if b.get("t") in ("keys", "app", "url", "lock", "sys") else "keys",
-                                   "v": str(b.get("v", ""))}
+                                   "v": str(b.get("v", "")), "i": str(b.get("i", ""))[:300]}
                                   for b in data][:40]
                 save_cfg()
             elif p == "/api/ui":

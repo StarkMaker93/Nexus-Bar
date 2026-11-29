@@ -104,6 +104,13 @@ class MainActivity : Activity() {
                 }
             }
 
+            /** Il motore web ha smesso di funzionare (succede con poca memoria su tablet datati): senza questo
+             *  l'intera app si chiudeva e ripartiva. Ora si ricrea la schermata e il pannello si ricollega. */
+            override fun onRenderProcessGone(view: WebView?, detail: android.webkit.RenderProcessGoneDetail?): Boolean {
+                ui.post { recreate() }
+                return true
+            }
+
             override fun onReceivedError(view: WebView?, request: WebResourceRequest?, error: WebResourceError?) {
                 // se il pannello non si carica torno alla schermata di collegamento
                 if (request != null && request.isForMainFrame && mode == "panel") {
@@ -178,15 +185,43 @@ class MainActivity : Activity() {
     // ------------------------------------------------------------------ schermate
     @Suppress("DEPRECATION")
     private fun hideBars() {
+        if (!prefs.getBoolean("full", true)) {
+            // visualizzazione normale (come prima)
+            window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_FULLSCREEN or
+                View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or
+                View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+            setCutout(false)
+            return
+        }
+        // schermo intero vero: il pannello si disegna anche sotto le barre di sistema e ai lati della fotocamera.
+        // (Con LAYOUT_STABLE da solo restava uno spazio vuoto in alto, grande quanto la barra di stato.)
         window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_FULLSCREEN or
             View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or
-            View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+            View.SYSTEM_UI_FLAG_LAYOUT_STABLE or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
+            View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+        window.statusBarColor = Color.TRANSPARENT
+        window.navigationBarColor = Color.TRANSPARENT
+        setCutout(true)
+    }
+
+    /** Su telefoni con notch / fori della fotocamera: usa tutto il display (API 28+), altrimenti non fa nulla. */
+    private fun setCutout(on: Boolean) {
+        if (android.os.Build.VERSION.SDK_INT >= 28) {
+            val lp = window.attributes
+            lp.layoutInDisplayCutoutMode = when {
+                !on -> WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT
+                android.os.Build.VERSION.SDK_INT >= 30 -> WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+                else -> WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            }
+            window.attributes = lp
+        }
     }
 
     @Suppress("DEPRECATION")
     private fun showBars() {
         // nella schermata di collegamento le barre restano visibili: la tastiera funziona sempre
         window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_VISIBLE
+        setCutout(false)
         window.statusBarColor = Color.parseColor("#07060f")
         window.navigationBarColor = Color.parseColor("#07060f")
     }
@@ -652,6 +687,15 @@ class MainActivity : Activity() {
         @JavascriptInterface
         fun reconnect() {
             ui.post { showConnect(true) }
+        }
+
+        @JavascriptInterface
+        fun getFullscreen(): Boolean = prefs.getBoolean("full", true)
+
+        @JavascriptInterface
+        fun setFullscreen(on: Boolean) {
+            prefs.edit().putBoolean("full", on).apply()
+            ui.post { if (mode == "panel") hideBars() }
         }
 
         @JavascriptInterface

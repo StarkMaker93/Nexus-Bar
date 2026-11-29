@@ -322,6 +322,22 @@ pre.lic{white-space:pre-wrap;font-size:.74rem;max-height:62vh;overflow:auto;user
 .vh .js-vol::-webkit-slider-thumb{width:clamp(14px,26cqh,24px);height:clamp(14px,26cqh,24px)}
 .vh .vmain{overflow:visible}
 .vh{overflow:visible}
+#fs{background:var(--sf);border:1px solid var(--ln);color:var(--mu);width:42px;height:42px;font-size:1.2rem}
+#fs.on{color:var(--ac);border-color:var(--ac)}#fs:active{background:var(--ac);color:var(--on)}
+body.home-active #fs{width:27px;height:27px;font-size:.9rem;flex-shrink:0}
+/* scorciatoie: dimensioni regolabili (pulsanti / icone / testo / spaziatura) e icone originali dei programmi */
+.skg{grid-template-columns:repeat(var(--c,3),minmax(calc(66px*var(--bs,1)),1fr));grid-template-rows:repeat(var(--r,2),minmax(calc(64px*var(--bs,1)),1fr))}
+.skg .key{min-height:calc(64px*var(--bs,1))}
+.skg .key .em{font-size:calc(clamp(1.05rem,calc(100cqh / var(--r,2) * .38),1.85rem)*var(--is,1))}
+.skg .key .kl{font-size:calc(clamp(.64rem,calc(100cqh / var(--r,2) * .18),.82rem)*var(--ts,1))}
+img.ai{width:1.15em;height:1.15em;object-fit:contain;vertical-align:middle;pointer-events:none}
+.pkl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:4px 0 10px}
+.pkr{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--ln);background:var(--sf);font-size:.85rem;min-width:0}
+.pkr input{width:20px;height:20px;flex-shrink:0}.pkr .pe{font-size:1.2rem;flex-shrink:0}.pkr span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.apl{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.apr{display:flex;align-items:center;gap:12px;padding:8px 10px;border:1px solid var(--ln);background:var(--sf);text-align:left;width:100%;min-height:52px}
+.apr .pe{font-size:1.6rem;width:34px;text-align:center;flex-shrink:0}.apr .pe img.ai{width:32px;height:32px}.apr b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.apr small{color:var(--mu)}.apq{width:100%;padding:12px;font-size:1rem;background:var(--sf);border:1px solid var(--ln);color:var(--tx)}
 </style>
 </head>
 <body>
@@ -333,6 +349,7 @@ pre.lic{white-space:pre-wrap;font-size:.74rem;max-height:62vh;overflow:auto;user
    <div class="dt"><div id="date"></div><div id="pcname"></div></div>
    <button id="home-shortcut" aria-label="Vai alla Home" title="Home">⌂</button>
    <div class="chips" id="chips"></div>
+   <button id="fs" aria-label="Schermo intero" title="Schermo intero">⛶</button>
    <button id="gear" aria-label="Impostazioni">⚙</button>
   </header>
   <div id="lost" hidden><span>Il computer non risponde. Riprovo…</span><button class="pill" id="re">Ricollega</button></div>
@@ -450,6 +467,24 @@ let tab='home',fails=0,dragging=false;
 const LOCAL=['127.0.0.1','localhost'].includes(location.hostname);
 const CONN=A?(LOCAL?'USB':'Wi-Fi'):(LOCAL?'PC':'Rete');
 
+/* icone dei programmi (originali di Windows): richieste una volta sola e tenute in memoria */
+const ICO={};
+function ico(b){
+  if(b&&b.i&&ICO[b.i]!==null)return `<img class="ai" data-aid="${esc(b.i)}" data-fb="${esc(b.e||'🖥')}" alt="" ${ICO[b.i]?`src="${ICO[b.i]}"`:''}>`;
+  return esc((b&&b.e)||'⚡')}
+let icoT=0;
+function loadIcons(){
+  clearTimeout(icoT);icoT=setTimeout(()=>{
+    const ids=[...new Set($$('img.ai[data-aid]:not([src])').map(i=>i.dataset.aid))].filter(id=>ICO[id]===undefined);
+    ids.slice(0,6).forEach(async id=>{
+      ICO[id]='';
+      try{const r=await fetch('/api/appicon?id='+encodeURIComponent(id),{headers:{'X-Token':T},cache:'no-store'});
+        if(!r.ok)throw 0;ICO[id]=URL.createObjectURL(await r.blob());
+        $$('img.ai').forEach(i=>{if(i.dataset.aid===id)i.src=ICO[id]})}
+      catch(e){ICO[id]=null;$$('img.ai').forEach(i=>{if(i.dataset.aid===id)i.replaceWith(document.createTextNode(i.dataset.fb||'🖥'))})}
+      loadIcons()});
+    if(ids.length>6)loadIcons()},120)}
+new MutationObserver(loadIcons).observe(document.body,{childList:true,subtree:true});
 async function api(p,b){
   const r=await fetch(p,{method:b?'POST':'GET',headers:{'X-Token':T,'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined,cache:'no-store'});
   if(!r.ok){let m=String(r.status);try{m=(await r.json()).err||m}catch(e){}throw new Error(m)}
@@ -556,6 +591,9 @@ function go(id){
 }
 $('#nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)};
 $('#gear').onclick=()=>go('imp');
+(function(){const b=$('#fs');if(!b)return;if(!(A&&A.setFullscreen)){b.style.display='none';return}
+ const paint=()=>{let on=true;try{on=A.getFullscreen()}catch(e){}b.classList.toggle('on',on);b.title=on?'Schermo intero: attivo (tocca per disattivare)':'Schermo intero: spento (tocca per attivare)'};
+ b.onclick=()=>{try{A.setFullscreen(!A.getFullscreen())}catch(e){}paint()};paint()})();
 $('#home-shortcut').onclick=()=>go('home');
 $('#re').onclick=()=>A?A.reconnect():location.reload();
 $('#b-reconn').onclick=()=>A?A.reconnect():location.reload();
@@ -718,7 +756,7 @@ const REG={
  'media':{n:'Tasti media',c:'Controlli',d:'Precedente, play/pausa, successivo, volume',s:'M',
   html:()=>'<div class="wk" style="grid-template-columns:repeat(6,1fr)">'+[['prev','⏮','Prec.'],['playpause','⏯','Play'],['next','⏭','Succ.'],['voldown','🔉','Vol −'],['mute','🔇','Muto'],['volup','🔊','Vol +']].map(k=>`<button class="key" data-key="${k[0]}"><span class="em">${k[1]}</span>${k[2]}</button>`).join('')+'</div>'},
  'shortcuts':{n:'Scorciatoie',c:'Controlli',d:'Le tue scorciatoie preferite',s:'M',op:[{k:'n',l:'Quante mostrare',t:'s',ch:[[3,'3'],[6,'6'],[9,'9'],[12,'12'],[18,'18']],d:6}],
-  html:w=>'<div class="wk">'+(BT.slice(0,+gv(w,'n')).map((b,i)=>`<button class="key" data-i="${i}"><span class="em">${esc(b.e||'⚡')}</span>${esc(b.l)}</button>`).join('')||'<div class="empty">Nessuna scorciatoia: aggiungile dalla scheda Tasti.</div>')+'</div>'},
+  html:w=>'<div class="wk">'+(BT.slice(0,+gv(w,'n')).map((b,i)=>`<button class="key" data-i="${i}"><span class="em">${ico(b)}</span>${esc(b.l)}</button>`).join('')||'<div class="empty">Nessuna scorciatoia: aggiungile dalla scheda Tasti.</div>')+'</div>'},
  /* --- telefono --- */
  'ph-battery':{n:'Telefono · Batteria',c:'Telefono',d:'Carica, tensione, stato, risparmio energia',s:'S',live:1,
   html:()=>{if(needPh())return needPh();const bc=PH.bat<=15?'var(--er)':PH.bat<=30?'var(--wa)':'var(--ok)';
@@ -765,10 +803,16 @@ Object.assign(REG,{
  'volume':{n:'Volume',c:'Controlli',d:'Barra orizzontale: compatta = solo volume, estesa = anche muto e controlli media',html:()=>volHtml()},
  'shortcuts':{n:'Scorciatoie',c:'Controlli',d:'Griglia con colonne, righe e numero a tua scelta',
   op:[{k:'cols',l:'Colonne',t:'s',ch:[1,2,3,4,5,6,7,8].map(x=>[x,String(x)]),d:3},{k:'rows',l:'Righe',t:'s',ch:[1,2,3,4,5,6,7,8].map(x=>[x,String(x)]),d:2},
-   {k:'n',l:'Quante scorciatoie mostrare',t:'s',ch:[[0,'Quante ne entrano']].concat([1,2,3,4,6,8,9,10,12,15,16,18,20,24,30,36,48].map(x=>[x,String(x)])),d:0}],
-  html:w=>{const c=+gv(w,'cols'),r=+gv(w,'rows'),cap=c*r,n=Math.min(cap,+gv(w,'n')||cap),items=BT.slice(0,n);let h='';
-   for(let i=0;i<cap;i++){const b=items[i];h+=b?`<button class="key" data-i="${i}"><span class="em">${esc(b.e||'⚡')}</span><span class="kl">${esc(b.l)}</span></button>`:'<button class="key empty" data-addsc aria-label="Aggiungi una scorciatoia"><span class="em">＋</span></button>'}
-   return `<div class="skc"><div class="skg" style="--c:${c};--r:${r}">${h}</div></div>`}},
+   {k:'n',l:'Quante scorciatoie mostrare',t:'s',ch:[[0,'Quante ne entrano']].concat([1,2,3,4,6,8,9,10,12,15,16,18,20,24,30,36,48].map(x=>[x,String(x)])),d:0},
+    {k:'pk',l:'Quali scorciatoie mostrare (nessuna spunta = tutte)',t:'p',d:''},
+    {k:'bs',l:'Dimensione dei pulsanti',t:'s',ch:[70,85,100,115,130,150,180].map(x=>[x,x+'%'+(x===100?' (normale)':'')]),d:100},
+    {k:'is',l:'Dimensione delle icone',t:'s',ch:[50,70,85,100,115,130,150,180,220].map(x=>[x,x+'%'+(x===100?' (normale)':'')]),d:100},
+    {k:'ts',l:'Dimensione del testo',t:'s',ch:[50,70,85,100,115,130,150,180].map(x=>[x,x+'%'+(x===100?' (normale)':'')]),d:100},
+    {k:'gp',l:'Spaziatura tra i pulsanti',t:'s',ch:[[0,'Nessuna'],[2,'Minima'],[4,'Normale (4)'],[8,'Media'],[12,'Ampia'],[18,'Molto ampia']],d:4}],
+  html:w=>{const c=+gv(w,'cols'),r=+gv(w,'rows'),cap=c*r,n=Math.min(cap,+gv(w,'n')||cap);
+   const pk=String(gv(w,'pk')||'').split('|').filter(Boolean),all=BT.map((b,i)=>[b,i]),sel=pk.length?pk.map(l=>all.find(x=>x[0].l===l)).filter(Boolean):all,items=sel.slice(0,n);let h='';
+   for(let k=0;k<cap;k++){const b=items[k]&&items[k][0],i=items[k]&&items[k][1];h+=b?`<button class="key" data-i="${i}"><span class="em">${ico(b)}</span><span class="kl">${esc(b.l)}</span></button>`:'<button class="key empty" data-addsc aria-label="Aggiungi una scorciatoia"><span class="em">＋</span></button>'}
+   return `<div class="skc"><div class="skg" style="--c:${c};--r:${r};--bs:${(+gv(w,'bs')||100)/100};--is:${(+gv(w,'is')||100)/100};--ts:${(+gv(w,'ts')||100)/100};gap:${+gv(w,'gp')>=0?+gv(w,'gp'):4}px">${h}</div></div>`}},
  'tile':{n:'Tasto grande',c:'Dashboard',d:'Un grande pulsante per aprire un programma, un sito o una scheda',
   op:[{k:'act',l:'Azione',t:'a',d:'url~https://claude.ai'},{k:'ic',l:'Icona (emoji)',t:'t',d:'🤖'},{k:'lb',l:'Nome',t:'t',d:'Claude'}],
   html:w=>`<button class="tile" data-act="${esc(gv(w,'act'))}"><span class="em">${esc(gv(w,'ic'))}</span><b>${esc(gv(w,'lb'))}</b></button>`},
@@ -1007,14 +1051,19 @@ function startResize(z,e){
   el.classList.add('resizing');try{z.setPointerCapture(e.pointerId)}catch(x){}
   let l=el.querySelector('.rzl');if(!l){l=document.createElement('div');l.className='rzl';el.appendChild(l)}
 }
-function moveResize(e){
-  const r=rsz,c=Math.max(1,Math.min(r.gc,r.c0+Math.round((e.clientX-r.x0)/r.colStep))),h=Math.max(1,Math.min(12,r.r0+Math.round((e.clientY-r.y0)/r.rowStep)));
+function applyResize(r){
+  const c=Math.max(1,Math.min(r.gc,r.c0+Math.round((r.ex-r.x0)/r.colStep))),h=Math.max(1,Math.min(12,r.r0+Math.round((r.ey-r.y0)/r.rowStep)));
   r.c=Math.max(Math.round(2*r.gc/12)||1,c);r.r=Math.max(1,h);
   r.el.style.setProperty('--cs',r.c);r.el.style.setProperty('--rs',r.r);
   const l=r.el.querySelector('.rzl');if(l)l.textContent=Math.round(r.c*12/r.gc)+' × '+r.r;
 }
+function moveResize(e){
+  // un solo ricalcolo per fotogramma: sui tablet datati decine di ricalcoli al secondo saturavano il motore web
+  const r=rsz;if(!r)return;r.ex=e.clientX;r.ey=e.clientY;
+  if(!r.raf)r.raf=requestAnimationFrame(()=>{r.raf=0;if(rsz===r)applyResize(r)});
+}
 function endResize(){
-  const r=rsz;rsz=null;const ww=Math.max(2,Math.min(12,Math.round(r.c*12/r.gc))),hh=Math.max(1,Math.min(12,r.r));
+  const r=rsz;rsz=null;if(r.raf){cancelAnimationFrame(r.raf);r.raf=0;if(r.ex!==undefined)applyResize(r)}const ww=Math.max(2,Math.min(12,Math.round(r.c*12/r.gc))),hh=Math.max(1,Math.min(12,r.r));
   if(!validWidgetSize(r.w,ww,hh))toast(sizeHint(r.w));
   else if(freeRect(layoutOf(r.g.dataset.b),r.w,r.w.x,r.w.y,ww,hh)){
     r.w.w=ww;r.w.h=hh;saveUi();
@@ -1037,7 +1086,7 @@ function actionGroups(){return [
  ['Schede',TABS.map(t=>['tab~'+t[0],t[1]+' '+t[2]])],
  ['Controlli multimediali',[['key~playpause','⏯ Play/Pausa'],['key~prev','⏮ Precedente'],['key~next','⏭ Successivo'],['key~mute','🔇 Muto'],['key~volup','🔊 Volume +'],['key~voldown','🔉 Volume −']]],
  ['Pannello',[['view~','⛶ Pannello info a schermo intero']]],
- ['Le mie scorciatoie',BT.map(b=>[b.t+'~'+b.v,(b.e||'⚡')+' '+b.l])]
+ ['Le mie scorciatoie',BT.map(b=>[b.t+'~'+b.v,(b.i?'🖥':(b.e||'⚡'))+' '+b.l])]
 ].concat(PRESETS.map(c=>[c[0],c[1].map(p=>[p[2]+'~'+p[3],p[1]+' '+p[0]])]))}
 function runAction(a){
   const i=a.indexOf('~'),k=i<0?a:a.slice(0,i),v=i<0?'':a.slice(i+1);
@@ -1051,7 +1100,8 @@ function openOpts(w){
   const R=REG[w.t];
   sheet(`<div class="sh"><h3 style="margin:0">${esc(R.n)}</h3><button class="pill" data-close>Fatto</button></div>`+R.op.map(o=>
    o.t==='b'?`<div class="tg"><span>${esc(o.l)}</span><button class="sw ${gv(w,o.k)?'on':''}" data-ob="${o.k}"></button></div>`:
-   o.t==='t'?`<div class="tg"><span>${esc(o.l)}</span><input class="oin" data-ot="${o.k}" maxlength="40" value="${esc(gv(w,o.k))}"></div>`:
+   o.t==='p'?`<div class="tg"><span>${esc(o.l)}</span></div><div class="pkl">`+(BT.map((b,i)=>`<label class="pkr"><input type="checkbox" data-pk="${i}" ${String(gv(w,o.k)||'').split('|').includes(b.l)?'checked':''}><span class="pe">${ico(b)}</span><span>${esc(b.l)}</span></label>`).join('')||'<div class="sub">Crea prima delle scorciatoie nella scheda Tasti.</div>')+'</div>':
+    o.t==='t'?`<div class="tg"><span>${esc(o.l)}</span><input class="oin" data-ot="${o.k}" maxlength="40" value="${esc(gv(w,o.k))}"></div>`:
    o.t==='a'?`<div class="tg"><span>${esc(o.l)}</span>${actSelect(gv(w,o.k),`data-oa="${o.k}"`)}</div>`:
    `<div class="tg"><span>${esc(o.l)}</span><select data-os="${o.k}">${o.ch.map(c=>`<option value="${esc(c[0])}" ${String(gv(w,o.k))===String(c[0])?'selected':''}>${esc(c[1])}</option>`).join('')}</select></div>`).join(''));
   const upd=()=>{const e=$(`.w[data-id="${w.id}"]`);if(e)fill(e,w);saveUi()};
@@ -1061,7 +1111,8 @@ function openOpts(w){
   $('#sheet').onchange=e=>{
     const s=e.target.closest('[data-os]');if(s){const o=R.op.find(x=>x.k===s.dataset.os);w.o[o.k]=typeof o.d==='number'?+s.value:s.value;upd();return}
     const a=e.target.closest('[data-oa]');if(a){w.o[a.dataset.oa]=a.value;const lab=a.options[a.selectedIndex].text,m=lab.match(/^(\S+)\s+(.*)$/);if(m&&R.op.some(x=>x.k==='ic')){w.o.ic=m[1];w.o.lb=m[2]}upd();return}
-    const t=e.target.closest('[data-ot]');if(t){w.o[t.dataset.ot]=t.value;upd()}};
+    const t=e.target.closest('[data-ot]');if(t){w.o[t.dataset.ot]=t.value;upd();return}
+    if(e.target.closest('[data-pk]')){const op=R.op.find(x=>x.t==='p');w.o[op.k]=$$('#sheet [data-pk]:checked').map(c=>BT[+c.dataset.pk].l).join('|').slice(0,1900);upd()}};
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-sw]');if(b){const id=b.closest('.w').dataset.id,s=STW[id]||(STW[id]={run:false,t0:0,acc:0});
@@ -1275,7 +1326,7 @@ function hint(){const h=HINTS[$('#nt').value];$('#nvl').textContent=h[0];$('#hin
 $('#nt').onchange=hint;hint();
 async function loadBt(){try{BT=await api('/api/buttons');ok();drawBt()}catch(e){if(e instanceof TypeError)bad()}}
 function drawBt(){
- $('#bt').innerHTML=BT.map((b,i)=>`<button class="key" data-i="${i}"><span class="em">${esc(b.e||'⚡')}</span>${esc(b.l)}${edit?`<u data-del="${i}">✕</u>`:''}</button>`).join('')||'<div class="empty">Nessuna scorciatoia. Apri la Libreria o premi Modifica per aggiungerne.</div>';
+ $('#bt').innerHTML=BT.map((b,i)=>`<button class="key" data-i="${i}"><span class="em">${ico(b)}</span>${esc(b.l)}${edit?`<u data-del="${i}">✕</u>`:''}</button>`).join('')||'<div class="empty">Nessuna scorciatoia. Apri la Libreria o premi Modifica per aggiungerne.</div>';
  refreshType('shortcuts')}
 const saveBt=()=>api('/api/buttons',BT).then(ok).catch(bad);
 async function runBtn(i){
@@ -1291,13 +1342,47 @@ document.addEventListener('click',e=>{if(e.target.closest('.skg .key[data-addsc]
 $('#edit').onclick=()=>{edit=!edit;$('#edit').textContent=edit?'Fatto':'Modifica';$('#nf').classList.toggle('on',edit);drawBt()};
 $('#nf').onsubmit=e=>{e.preventDefault();BT.push({l:$('#nl').value.trim(),e:$('#ne').value.trim(),t:$('#nt').value,v:$('#nv').value.trim()});
  saveBt();drawBt();e.target.reset();hint()};
+/* --- Applicazioni installate su PC (anche Microsoft Store): scelta, icona originale, nome --- */
+let APPL=null;
+async function openApps(refresh){
+  sheet('<div class="sh"><h3 style="margin:0">Applicazioni installate su PC</h3><button class="pill" data-close>Fatto</button></div><input class="apq" id="apq" placeholder="Cerca per nome…" autocomplete="off"><div class="apl" id="apl"><div class="sub">Cerco i programmi installati sul PC… (la prima volta può volerci qualche secondo)</div></div>');
+  const sh=$('#sheet');
+  const draw=()=>{const q=($('#apq').value||'').trim().toLowerCase(),all=(APPL||[]).filter(a=>!q||a.n.toLowerCase().includes(q)),l=all.slice(0,30);
+    $('#apl').innerHTML=l.map(a=>`<button class="apr" data-ap="${esc(a.id)}"><span class="pe">${ico({i:a.id,e:'🖥'})}</span><b>${esc(a.n)}</b><small>＋</small></button>`).join('')||'<div class="sub">Nessun programma trovato.</div>';
+    if(all.length>l.length)$('#apl').insertAdjacentHTML('beforeend','<div class="sub">Altri '+(all.length-l.length)+' programmi: scrivi il nome nel campo di ricerca.</div>')};
+  sh.onclick=e=>{
+    if(e.target.id==='sheet'||e.target.closest('[data-close]')){closeSheet();return}
+    const r=e.target.closest('[data-ap]');if(r){const a=(APPL||[]).find(x=>x.id===r.dataset.ap);if(a)addApp(a)}};
+  sh.oninput=e=>{if(e.target.id==='apq')draw()};
+  if(!APPL||refresh){
+    try{const r=await api('/api/apps'+(refresh?'?refresh=1':''));ok();
+      if(r.err&&!r.list.length){$('#apl').innerHTML='<div class="sub">'+esc(r.err)+'</div>';return}APPL=r.list}
+    catch(e){$('#apl').innerHTML='<div class="sub">Non riesco a leggere l\'elenco: controlla il collegamento col PC.</div>';return}}
+  draw()}
+function addApp(a){
+  sheet(`<div class="sh"><h3 style="margin:0">Nuova scorciatoia</h3><button class="pill" data-close>Indietro</button></div>
+  <div class="tg"><span>Anteprima</span><span id="apv" style="font-size:2rem">${ico({i:a.id,e:'🖥'})}</span></div>
+  <div class="tg"><span>Nome nel pannello</span><input class="oin" id="apn" maxlength="40" value="${esc(a.n)}"></div>
+  <div class="tg"><span>Icona</span><select id="apic"><option value="o">Originale del programma</option><option value="e">Emoji a scelta</option></select></div>
+  <div class="tg" id="aprow" hidden><span>Emoji</span><input class="oin" id="ape" maxlength="4" value="🖥"></div>
+  <button class="pill" id="apok" style="margin-top:12px;width:100%;min-height:48px">Aggiungi alle scorciatoie</button>`);
+  const sh=$('#sheet');
+  sh.onclick=e=>{if(e.target.id==='sheet'||e.target.closest('[data-close]'))openApps()};
+  sh.onchange=e=>{if(e.target.id==='apic'){const em=e.target.value==='e';$('#aprow').hidden=!em;$('#apv').innerHTML=em?esc($('#ape').value||'🖥'):ico({i:a.id,e:'🖥'})}};
+  sh.oninput=e=>{if(e.target.id==='ape')$('#apv').textContent=e.target.value||'🖥'};
+  $('#apok').onclick=()=>{
+    const orig=$('#apic').value==='o',nm=($('#apn').value||a.n).trim().slice(0,40)||a.n;
+    BT.push({l:nm,e:orig?'🖥':($('#ape').value.trim()||'🖥'),t:'app',v:'shell:AppsFolder\\'+a.id,i:orig?a.id:''});
+    saveBt();drawBt();toast('Aggiunta: '+nm);openApps()}}
 const has=p=>BT.some(b=>b.l===p[0]&&b.v===p[3]);
 $('#lib').onclick=()=>{
   sheet('<div class="sh"><h3 style="margin:0">Libreria scorciatoie</h3><button class="pill" data-close>Fatto</button></div><div class="sub" style="margin-bottom:4px">Tocca per aggiungere alle tue scorciatoie. Aprono programmi e pagine sul PC.</div>'+
+   '<h3>Applicazioni installate su PC</h3><button class="apr" data-apps><span class="pe">🖥</span><b>Applicazioni installate su PC</b><small>cerca · icona originale</small></button>'+
    PRESETS.map((c,ci)=>`<h3>${esc(c[0])}</h3><div class="libg">`+c[1].map((p,pi)=>`<button class="key lib ${has(p)?'in':''}" data-lp="${ci}-${pi}"><span class="em">${p[1]}</span>${esc(p[0])}<small>${has(p)?'✓ aggiunta':'＋'}</small></button>`).join('')+'</div>').join(''));
   $('#sheet').onclick=e=>{
     if(e.target.id==='sheet'||e.target.closest('[data-close]')){closeSheet();return}
-    const b=e.target.closest('[data-lp]');if(!b)return;const [ci,pi]=b.dataset.lp.split('-').map(Number),p=PRESETS[ci][1][pi];
+    if(e.target.closest('[data-apps]')){openApps();return}
+     const b=e.target.closest('[data-lp]');if(!b)return;const [ci,pi]=b.dataset.lp.split('-').map(Number),p=PRESETS[ci][1][pi];
     if(has(p)){const i=BT.findIndex(x=>x.l===p[0]&&x.v===p[3]);if(i>=0)BT.splice(i,1);b.classList.remove('in');b.querySelector('small').textContent='＋'}
     else{BT.push({l:p[0],e:p[1],t:p[2],v:p[3]});b.classList.add('in');b.querySelector('small').textContent='✓ aggiunta'}
     saveBt();drawBt()};
