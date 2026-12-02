@@ -1,121 +1,73 @@
-# RYGER NEXUS — Windows PC Control Panel & Android Dashboard
+# RYGER NEXUS
+
+<p align="center"><img src="RYGER_NEXUS_ICON.png" alt="Logo RYGER NEXUS" width="180"></p>
+<p align="center"><strong>RYGER NEXUS PANEL · Windows | RYGER NEXUS MOBILE · Android</strong><br><em>A Starkmaker project · RYGER-93</em></p>
+
+## Download — ultima versione
 
 <p align="center">
-  <img src="RYGER_NEXUS_ICON.png" alt="RYGER NEXUS logo" width="180">
+<a href="https://github.com/StarkMaker93/Nexus-Bar/releases/latest/download/RYGER-NEXUS-PANEL.exe"><img alt="Scarica Windows EXE" src="https://img.shields.io/badge/Windows-Scarica_EXE-0078D4?style=for-the-badge"></a>
+<a href="https://github.com/StarkMaker93/Nexus-Bar/releases/latest/download/RYGER-NEXUS-MOBILE.apk"><img alt="Scarica Android APK" src="https://img.shields.io/badge/Android-Scarica_APK-238636?style=for-the-badge"></a>
+<a href="https://github.com/StarkMaker93/Nexus-Bar/releases/latest/download/RYGER-NEXUS-GUIDA-RAPIDA.pdf"><img alt="Guida rapida PDF" src="https://img.shields.io/badge/Guida_Rapida-PDF-D32F2F?style=for-the-badge"></a>
 </p>
 
-<p align="center">
-  <strong>RYGER NEXUS PANEL · Windows | RYGER NEXUS MOBILE · Android</strong>
-</p>
+| Download | Destinazione |
+| --- | --- |
+| [Windows — EXE](https://github.com/StarkMaker93/Nexus-Bar/releases/latest/download/RYGER-NEXUS-PANEL.exe) | Windows 10/11 a 64 bit |
+| [Android — APK](https://github.com/StarkMaker93/Nexus-Bar/releases/latest/download/RYGER-NEXUS-MOBILE.apk) | Android 7.0 o successivo |
+| [Guida rapida — PDF](https://github.com/StarkMaker93/Nexus-Bar/releases/latest/download/RYGER-NEXUS-GUIDA-RAPIDA.pdf) | Istruzioni per iniziare |
 
-<p align="center">
-  <a href="https://github.com/StarkMaker93/Nexus-Bar/releases/latest"><img src="https://img.shields.io/github/v/release/StarkMaker93/Nexus-Bar?label=Release" alt="Latest release"></a>
-  <img src="https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6" alt="Windows 10 and 11">
-  <img src="https://img.shields.io/badge/Android-7.0%2B-3DDC84" alt="Android 7.0 or later">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-blue" alt="GPL-3.0 license"></a>
-</p>
+[Sito ufficiale](https://starkmaker93.github.io/Nexus-Bar/) · [Note dell'ultima release](https://github.com/StarkMaker93/Nexus-Bar/releases/latest) · [Segnala un problema](https://github.com/StarkMaker93/Nexus-Bar/issues)
 
-<p align="center">
-  <a href="https://github.com/StarkMaker93/Nexus-Bar/releases/latest"><img src="https://img.shields.io/badge/DOWNLOAD-RYGER%20NEXUS-00C853?style=for-the-badge" alt="Download RYGER NEXUS"></a>
-</p>
+## Il progetto
 
-**Local control. Personal technology. Built by Starkmaker.**
+RYGER NEXUS è un centro di controllo personale gratuito e open source che collega il PC Windows a uno smartphone o tablet Android, con una dashboard personalizzabile e un'identità visiva cyberpunk.
 
-[English](#english) · [Italiano](#italiano) · [All releases](https://github.com/StarkMaker93/Nexus-Bar/releases) · [Report an issue](https://github.com/StarkMaker93/Nexus-Bar/issues)
+## Funzionalità
 
-## English
+- Dashboard con oltre 40 widget, organizzabili e ridimensionabili: orologi, note, dati hardware, rete, dischi e informazioni del telefono.
+- Controlli audio, luminosità e riproduzione multimediale; i comandi video dipendono dal lettore utilizzato.
+- Libreria di oltre 60 scorciatoie per applicazioni, siti e impostazioni Windows.
+- Schede hardware, dock configurabile da 1 a 10 azioni, pannelli informativi a più pagine e modalità a schermo intero.
+- Temi chiari, scuri e automatici, colori personalizzati, effetti neon e dimensioni del testo regolabili.
+- Connessione USB o Wi-Fi locale con ricerca del PC e codice di accesso; avvio con Windows e icona nell'area di notifica.
 
-RYGER NEXUS is a free, open-source Windows PC control panel with an Android companion app. Turn a smartphone or tablet into a customizable desktop dashboard for hardware monitoring, application shortcuts, media controls and local PC interaction, with a futuristic cyberpunk design.
+La disponibilità delle informazioni hardware dipende dal dispositivo. L'anteprima video YouTube in tempo reale è una funzione sospesa, non disponibile.
 
-### Features
+## Installazione e aggiornamenti
 
-- Customizable dashboard with more than 40 widgets and over 60 predefined shortcuts.
-- CPU, GPU, RAM, storage, network and device information, where supported.
-- Resizable widgets, clocks, notes, media controls and a configurable dock.
-- Local Wi-Fi or USB connection, with access-code protection for network control.
-- Light, dark and custom themes, neon effects and adjustable text size.
-- Windows notification-area integration and optional startup with Windows.
-- No advertising, accounts, telemetry or cloud service, according to the project documentation.
+1. Scarica e avvia l'EXE sul PC Windows. È un eseguibile portabile; il primo avvio può richiedere più tempo.
+2. Per l'installazione automatica dell'app, attiva il debug USB sul dispositivo Android e collegalo al PC. In alternativa scarica l'APK ufficiale e installalo manualmente, autorizzando la sorgente solo se necessario.
+3. Per la connessione Wi-Fi, collega entrambi i dispositivi alla stessa rete affidabile, configura il firewall dal pannello e usa il codice di accesso.
+4. Per aggiornare, scarica il nuovo EXE; il collegamento USB consente di aggiornare l'app integrata. L'APK firmato con la stessa chiave e con codice versione crescente può aggiornare l'app esistente.
 
-### Download and setup
+Consulta la guida PDF per le istruzioni dettagliate. Windows 10/11 a 64 bit è la piattaforma di sviluppo prevista; altre versioni non sono state verificate.
 
-1. Download `RYGER-NEXUS-PANEL.exe` from the [latest GitHub release](https://github.com/StarkMaker93/Nexus-Bar/releases/latest).
-2. Launch it on your Windows PC.
-3. Enable USB debugging on your Android device and connect it by USB to install or update the companion app.
-4. For Wi-Fi use, connect both devices to a trusted local network, enable the necessary firewall rule from the panel and enter the displayed access code.
+## Privacy e sicurezza
 
-**Requirements:** Android 7.0 or newer (API 24); Windows 10/11 64-bit is the development target. Compatibility with other Windows versions is not verified. Some hardware metrics and media actions depend on the computer and application.
+Il collegamento avviene localmente tramite USB (`adb reverse`) oppure Wi-Fi (HTTP 38765 e ricerca UDP 38766). Il codice di accesso di otto caratteri non sostituisce la cifratura: il traffico Wi-Fi non è cifrato. Utilizza reti fidate e non esporre le porte di controllo su Internet.
 
-**Security:** Local Wi-Fi traffic uses unencrypted HTTP. Use trusted networks only; do not expose the control ports to the Internet. See the Italian technical notes below for further details.
+Il progetto non prevede account, telemetria, pubblicità o servizi cloud. Le scorciatoie verso siti esterni possono aprire connessioni Internet; anche la compilazione scarica dipendenze. Le impostazioni sono conservate sul PC in `config.json`. L'app richiede accesso a Internet e allo stato della rete/Wi-Fi per comunicare con il PC; non richiede microfono, fotocamera o posizione secondo la documentazione del progetto.
 
-## Italiano
+## Compilazione e sviluppo
 
-RYGER NEXUS trasforma un dispositivo Android in un pannello di controllo personalizzabile per PC Windows. Il progetto comprende RYGER NEXUS PANEL per desktop e RYGER NEXUS MOBILE per smartphone e tablet, con un'interfaccia cyberpunk e un logo a forma di R.
+- GitHub Actions: [workflow Windows + Android](.github/workflows/build.yml).
+- Firma Android: [configurazione GitHub](docs/CONFIGURAZIONE-GITHUB.md).
+- Windows: `pip install -r pc/requirements.txt`, quindi `python pc/ryger_nexus_panel.py`.
+- Android: apri la cartella `android/` con Android Studio.
 
-### Funzionalità e interfaccia
+## Licenza e contributi
 
-- Oltre 40 widget: orologi, calendario, cronometro, prestazioni, rete, dischi, finestre, volume, luminosità, note e informazioni del telefono.
-- Layout modificabile tramite spostamento e ridimensionamento dei widget su griglia; schede Home, Stato, Info PC e Dashboard.
-- Più di 60 scorciatoie predefinite, con griglia configurabile per programmi, siti, impostazioni, tastiera e alimentazione.
-- Controlli audio con manopola, pulsanti e muto; comandi video dipendenti dal lettore utilizzato.
-- Schede hardware personalizzabili con informazioni su sistema operativo, scheda madre, CPU, GPU, RAM e unità di archiviazione.
-- Dashboard opzionale, dock da 1 a 10 azioni con scomparsa su schermi bassi e pannello informativo multipagina statico o interattivo.
-- Modalità di sola visualizzazione a schermo intero, con uscita tramite Indietro o Esci.
-- Temi chiaro, scuro e automatico, colori personalizzati, neon, dimensione del testo e visibilità delle schede.
-- Finestra Windows scorrevole, icona nell'area di notifica, conferma di chiusura e avvio automatico opzionale.
+Distribuito secondo la [GNU General Public License v3.0](LICENSE) (GPL-3.0-only), senza garanzia. È consentito usare, studiare, modificare e ridistribuire il software, anche commercialmente, nel rispetto della licenza e degli obblighi sul codice sorgente corrispondente. I componenti di terze parti mantengono le proprie licenze; la loro compatibilità deve essere verificata prima della distribuzione.
 
-Le funzioni dipendono dall'hardware e dalle applicazioni utilizzate; i dati non accessibili vengono indicati come non disponibili. L'anteprima video YouTube in tempo reale sul tablet è una funzionalità sospesa, non inclusa nella versione descritta dalla documentazione originale.
+Consulta [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) e [COPYRIGHT-NOTICE.txt](COPYRIGHT-NOTICE.txt). Il codice sorgente della versione distribuita è disponibile attraverso il relativo tag nella pagina Releases.
 
-### Requisiti e installazione
+Segnalazioni e proposte sono benvenute tramite [GitHub Issues](https://github.com/StarkMaker93/Nexus-Bar/issues).
 
-Windows 10/11 a 64 bit costituisce il target di sviluppo; Android richiede almeno la versione 7.0 (`minSdk 24`). PowerShell e `netsh` sono utilizzati per informazioni hardware e configurazione del firewall.
-
-1. Apri le [Releases](https://github.com/StarkMaker93/Nexus-Bar/releases/latest) e scarica `RYGER-NEXUS-PANEL.exe`.
-2. Avvia il programma sul PC e collega via USB il dispositivo Android con debug USB abilitato: il pannello gestisce l'installazione dell'app.
-3. Per il collegamento Wi-Fi usa la stessa rete locale, seleziona «Sblocca firewall» e inserisci il codice di accesso mostrato sul PC.
-4. Per aggiornare l'app tramite il pannello, collega nuovamente il dispositivo via USB al nuovo eseguibile. Le build utilizzano la stessa chiave di firma e un numero di versione crescente, secondo la documentazione del progetto.
-
-### Privacy e sicurezza
-
-Il progetto documenta un collegamento diretto tra dispositivo Android e PC, mediante `adb reverse` su USB oppure HTTP sulla porta TCP 38765 e discovery UDP sulla porta 38766. Queste porte sono distinte da quelle di PhoneBox.
-
-**Attenzione:** il codice di accesso di otto caratteri non cifra il traffico HTTP. Chi si trova sulla stessa rete e conosce il codice può inviare comandi al PC. Utilizzare esclusivamente reti affidabili, evitando l'esposizione delle porte su Internet.
-
-Secondo la documentazione originale, non sono presenti account, pubblicità, telemetria, servizi cloud o risorse remote caricate dall'app. L'apertura volontaria di siti tramite scorciatoie e il download delle dipendenze durante la compilazione costituiscono eccezioni al funzionamento locale. I badge di questo README sono risorse della pagina GitHub, non dell'applicazione.
-
-La configurazione è memorizzata sul PC nel file `config.json` accanto al programma. L'app Android richiede accesso a Internet e allo stato della rete/Wi-Fi per comunicare con il PC; la documentazione non indica permessi per posizione, microfono o fotocamera.
-
-### Compilazione e sviluppo
-
-Il workflow `.github/workflows/build.yml` gestisce la compilazione Windows e Android. Per configurare la firma consultare [CONFIGURAZIONE-GITHUB.md](docs/CONFIGURAZIONE-GITHUB.md).
-
-Per lo sviluppo locale su Windows, dalla radice del repository:
-
-```bash
-pip install -r pc/requirements.txt
-python pc/ryger_nexus_panel.py
-```
-
-Per Android, aprire la cartella `android/` con Android Studio.
-
-## License / Licenza
-
-RYGER NEXUS is licensed under GNU General Public License v3.0 only (GPL-3.0-only). See [LICENSE](LICENSE).
-
-La GPL consente uso, studio, modifica e distribuzione, anche commerciale, nel rispetto delle sue condizioni, comprese quelle relative al codice sorgente corrispondente. I componenti di terze parti mantengono le proprie licenze; verificarne la compatibilità prima della distribuzione. Consultare [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) e [COPYRIGHT-NOTICE.txt](COPYRIGHT-NOTICE.txt). Gli avvisi sono disponibili anche nella schermata Informazioni del software, secondo la documentazione originale. Le ispirazioni grafiche includono Winstep Nexus Dock e dispositivi tipo Stream Deck; il progetto dichiara di non averne copiato codice o risorse.
-
-## Contributions / Contributi
-
-Segnalazioni e suggerimenti: [GitHub Issues](https://github.com/StarkMaker93/Nexus-Bar/issues). Le modifiche possono essere proposte tramite [Pull requests](https://github.com/StarkMaker93/Nexus-Bar/pulls).
-
-## Author / Autore
-
-**Starkmaker (RYGER-93)** · [GitHub](https://github.com/StarkMaker93)
-
-Repository ufficiale: [StarkMaker93/Nexus-Bar](https://github.com/StarkMaker93/Nexus-Bar)
+**Autore:** [Starkmaker (RYGER-93)](https://github.com/StarkMaker93)
 
 ---
 
-**RYGER NEXUS — Local control. Personal technology. Built by Starkmaker.**
+**RYGER NEXUS** — Local control. Personal technology. Built by Starkmaker.
 
-Copyright (C) 2026 Starkmaker (RYGER-93). Distributed under the GNU General Public License v3.0.
+Copyright (C) 2026 Starkmaker (RYGER-93).
