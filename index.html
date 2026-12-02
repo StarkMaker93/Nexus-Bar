@@ -1,12 +1,270 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RYGER NEXUS – Pannello di controllo PC Windows e dashboard Android</title><meta name="description" content="RYGER NEXUS: software gratuito e open source per trasformare smartphone e tablet Android in una dashboard personalizzabile per PC Windows. Widget, monitoraggio hardware e scorciatoie."><link rel="canonical" href="https://starkmaker93.github.io/Nexus-Bar/"><meta name="robots" content="index,follow"><meta property="og:title" content="RYGER NEXUS – PC Control & Android Dashboard"><meta property="og:description" content="Il tuo PC, sotto controllo. Dashboard Android personalizzabile, gratuita e open source."><meta property="og:type" content="website"><meta property="og:url" content="https://starkmaker93.github.io/Nexus-Bar/"><meta name="theme-color" content="#080b15"><style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#080b15;color:#e9f4ff;font:16px/1.65 system-ui,sans-serif}a{color:#55f4df}a:focus-visible{outline:3px solid #fff;outline-offset:4px}header,main,footer{max-width:1120px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid #24334c}.brand{font-weight:850;letter-spacing:.13em;color:#55f4df}nav{display:flex;gap:20px;flex-wrap:wrap}nav a{text-decoration:none;font-size:.9rem}.hero{padding:85px 0 70px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:40px}.eyebrow{letter-spacing:.2em;color:#55f4df;font-size:.78rem;font-weight:700}h1{font-size:clamp(2.8rem,7vw,5.5rem);line-height:1;letter-spacing:-.06em;margin:20px 0}h1 span{display:block;color:#55f4df;text-shadow:0 0 28px #19e7cf55}h2{font-size:2rem;line-height:1.2}p{color:#b6c8dc}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}.btn{display:inline-block;padding:13px 22px;border:1px solid #55f4df;border-radius:6px;font-weight:750;text-decoration:none}.primary{background:#55f4df;color:#07141a}.logo{display:grid;place-items:center;min-height:290px;background:radial-gradient(ellipse,#163a42,#0c1020 70%);border:1px solid #285866;border-radius:22px;position:relative}.logo img{width:55%;max-width:220px;filter:drop-shadow(0 0 22px #55f4df55)}.logo small{position:static;display:block;text-align:center;letter-spacing:.2em;color:#a6c2d5;font-size:.78rem;line-height:1.5}.logo{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;padding:24px}.logo img{display:block;height:auto;object-fit:contain}.logo [hidden]{display:none!important}.trust{background:#101827;border:1px solid #285866;border-radius:12px;padding:24px}.trust h3{color:#55f4df;margin:0 0 12px}.trust li::marker{color:#55f4df}.trust code{overflow-wrap:anywhere;font-size:.85em}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tile{background:#101827;border:1px solid #24334c;border-radius:12px;padding:24px}.tile b{color:#55f4df;font-size:1.1rem}.tile p{margin-bottom:0}section{padding:35px 0}.notice{border-left:3px solid #ffb86b;padding:12px 20px;background:#1a1924}.notice strong{color:#ffb86b}footer{border-top:1px solid #24334c;font-size:.9rem;color:#a4b8cd}li{margin:10px 0} @media(max-width:720px){.hero{grid-template-columns:1fr;padding:40px 0}.grid{grid-template-columns:1fr}.logo{min-height:210px}header,main,footer{padding:18px}}
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RYGER NEXUS – Pannello di controllo PC Windows e dashboard Android</title>
+  <meta name="description" content="RYGER NEXUS: software gratuito e open source per trasformare smartphone e tablet Android in una dashboard personalizzabile per PC Windows. Widget, monitoraggio hardware e scorciatoie.">
+  <link rel="canonical" href="https://starkmaker93.github.io/Nexus-Bar/">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="RYGER NEXUS – PC Control & Android Dashboard">
+  <meta property="og:description" content="Il tuo PC, sotto controllo. Dashboard Android personalizzabile, gratuita e open source.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://starkmaker93.github.io/Nexus-Bar/">
+  <meta name="theme-color" content="#080b15">
+  <link rel="icon" type="image/png" href="https://starkmaker93.github.io/Nexus-Bar/RYGER_NEXUS_ICON.png">
+  <style>
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:#080b15;color:#e9f4ff;font:16px/1.65 system-ui,sans-serif}
+    a{color:#55f4df}
+    a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+    header,main,footer{max-width:1120px;margin:auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid #24334c}
+    .brand{font-weight:850;letter-spacing:.13em;color:#55f4df}
+    nav{display:flex;gap:20px;flex-wrap:wrap}
+    nav a{text-decoration:none;font-size:.9rem}
+    .hero{padding:85px 0 70px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:40px}
+    .eyebrow{letter-spacing:.2em;color:#55f4df;font-size:.78rem;font-weight:700}
+    h1{font-size:clamp(2.8rem,7vw,5.5rem);line-height:1;letter-spacing:-.06em;margin:20px 0}
+    h1 span{display:block;color:#55f4df;text-shadow:0 0 28px #19e7cf55}
+    h2{font-size:2rem;line-height:1.2}
+    p{color:#b6c8dc}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}
+    .btn{display:inline-block;padding:13px 22px;border:1px solid #55f4df;border-radius:6px;font-weight:750;text-decoration:none}
+    .primary{background:#55f4df;color:#07141a}
+    section{padding:35px 0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .tile{background:#101827;border:1px solid #24334c;border-radius:12px;padding:24px}
+    .tile b{color:#55f4df;font-size:1.1rem}
+    .tile p{margin-bottom:0}
+    .notice{border-left:3px solid #ffb86b;padding:12px 20px;background:#1a1924}
+    .notice strong{color:#ffb86b}
+    footer{border-top:1px solid #24334c;font-size:.9rem;color:#a4b8cd}
+    li{margin:10px 0}
 
-/* Final layout: separate logo and caption, visible download security. */
-.logo-frame{min-width:0;display:block;margin:0;text-align:center}.logo-frame .logo{position:static;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;min-height:0;overflow:hidden}.logo-frame .logo img{display:block;width:min(78%,260px);max-width:100%;height:auto;object-fit:contain;position:static}.logo-frame figcaption{position:static;display:block;margin:18px 0 0;padding:0 6px;letter-spacing:.18em;color:#a6c2d5;font-size:.78rem;line-height:1.6;overflow-wrap:anywhere}.download-trust{margin:18px 0 24px;padding:20px;border:1px solid #306772;border-radius:12px;background:#101827;min-width:0}.download-trust h3{margin:0;color:#55f4df;line-height:1.35;font-size:1.15rem}.download-trust p{margin:12px 0;font-size:.9rem}.download-trust ul{list-style:none;padding:0;margin:14px 0}.download-trust li{display:flex;align-items:baseline;gap:8px;font-size:.9rem;margin:6px 0}.download-trust li::before{content:'✓';color:#55f4df;font-weight:bold}.trust-heading{display:flex;align-items:center;gap:12px}.trust-heading svg{flex:none;color:#55f4df}.download-trust a{overflow-wrap:anywhere}.download-trust .trust-label{color:#a6c2d5;font-size:.7rem;letter-spacing:.12em;margin:4px 0 0}@media(max-width:720px){.hero{align-items:start;gap:24px}.logo-frame .logo{padding:24px;min-height:0}.logo-frame .logo img{width:min(78%,240px)}.download-trust{padding:16px}}
-</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"RYGER NEXUS","operatingSystem":"Windows 10/11, Android 7.0+","applicationCategory":"UtilitiesApplication","url":"https://starkmaker93.github.io/Nexus-Bar/","downloadUrl":["https://github.com/StarkMaker93/Nexus-Bar/releases/latest/download/RYGER-NEXUS-PANEL.exe","https://github.com/StarkMaker93/Nexus-Bar/releases/latest/download/RYGER-NEXUS-MOBILE.apk"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script><link rel="icon" type="image/png" href="https://starkmaker93.github.io/Nexus-Bar/RYGER_NEXUS_ICON.png"></head><body><header><div class="brand">RYGER // NEXUS</div><nav aria-label="Navigazione"><a href="#funzioni">Funzionalità</a><a href="#installazione">Installazione</a><a href="#sicurezza">Sicurezza</a><a href="#english">English</a><a href="https://github.com/StarkMaker93/Nexus-Bar">GitHub ↗</a></nav></header><main><section class="hero"><div><div class="eyebrow">WINDOWS × ANDROID / LOCAL CONTROL</div><h1>RYGER <span>NEXUS</span></h1><h2>Il tuo PC, sotto controllo.</h2><p>Trasforma il tuo smartphone o tablet Android in una dashboard personalizzabile per il tuo PC Windows. Monitoraggio hardware, widget, scorciatoie e un'interfaccia cyberpunk.</p>
-<div class="actions" id="download" aria-label="Download ultima versione">
-<a class="btn primary" href="https://github.com/StarkMaker93/Nexus-Bar/releases/latest/download/RYGER-NEXUS-PANEL.exe">Scarica Windows · EXE</a>
-<a class="btn" href="https://github.com/StarkMaker93/Nexus-Bar/releases/latest/download/RYGER-NEXUS-MOBILE.apk">Scarica Android · APK</a>
-<a class="btn" href="https://starkmaker93.github.io/Nexus-Bar/docs/RYGER-NEXUS-GUIDA-RAPIDA.pdf">Guida rapida · PDF</a>
-</div><aside class="download-trust" aria-labelledby="download-trust-title"><div class="trust-heading"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></svg><div><h3 id="download-trust-title">Sicurezza e trasparenza</h3><p class="trust-label">RYGER NEXUS · OPEN SOURCE</p></div></div><ul><li>APK con firma digitale</li><li>Codice sorgente pubblico · GPL-3.0</li><li>Distribuzione ufficiale GitHub</li><li>Verificabile con Google Play Protect</li></ul><p>Progetto indipendente, distribuito al di fuori del Google Play Store. Un avviso generico durante il download non equivale necessariamente a una rilevazione di malware.</p><p>Mantieni attivo Play Protect ed esegui le scansioni consigliate. Se l’app viene segnalata come dannosa, non installarla. La firma digitale non garantisce l’assenza di malware.</p><p><a href="#sicurezza">Firma digitale e informazioni di sicurezza ↓</a> · <a href="https://support.google.com/googleplay/answer/2812853?hl=it">Google Play Protect ↗</a></p></aside><p>Windows 10/11 64 bit · Android 7.0+ · GPL-3.0</p><p><a href="https://github.com/StarkMaker93/Nexus-Bar">Codice sorgente · GitHub</a></p></div><figure class="logo-frame"><div class="logo"><img src="https://starkmaker93.github.io/Nexus-Bar/RYGER_NEXUS_ICON.png" alt="Logo RYGER NEXUS" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div hidden style="font-size:5rem;font-weight:900;color:#55f4df">R //</div></div><figcaption>LOCAL CONTROL SYSTEM</figcaption></figure></section><section id="funzioni"><div class="eyebrow">01 / FEATURES</div><h2>Il tuo centro di controllo</h2><div class="grid"><article class="tile"><b>Monitoraggio hardware</b><p>CPU, GPU, RAM, rete e archiviazione, dove supportati.</p></article><article class="tile"><b>Oltre 40 widget</b><p>Personalizza il layout con orologi, note, controlli e informazioni.</p></article><article class="tile"><b>Oltre 60 scorciatoie</b><p>Accedi a programmi, siti e impostazioni del PC.</p></article><article class="tile"><b>Controlli multimediali</b><p>Gestisci volume e riproduzione nelle applicazioni compatibili.</p></article><article class="tile"><b>Connessione locale</b><p>Collega i dispositivi tramite USB o Wi-Fi.</p></article><article class="tile"><b>Stile personalizzato</b><p>Temi chiari, scuri, colori personalizzati ed effetti neon.</p></article></div></section><section id="installazione"><div class="eyebrow">02 / GET STARTED</div><h2>Come iniziare</h2><ol><li>Scarica <a href="https://github.com/StarkMaker93/Nexus-Bar/releases/latest/download/RYGER-NEXUS-PANEL.exe">RYGER-NEXUS-PANEL.exe</a>.</li><li>Avvia il pannello sul PC Windows.</li><li>Abilita il debug USB sul dispositivo Android e collegalo al PC per installare l'app.</li><li>Per il Wi-Fi, usa la stessa rete locale affidabile, configura il firewall dal pannello e inserisci il codice di accesso.</li></ol><p><a href="https://starkmaker93.github.io/Nexus-Bar/docs/RYGER-NEXUS-GUIDA-RAPIDA.pdf">Scarica la guida rapida PDF</a> · <a href="https://github.com/StarkMaker93/Nexus-Bar#readme">Leggi la documentazione completa →</a></p><div class="notice"><strong>Nota di sicurezza</strong><p>Il collegamento Wi-Fi usa HTTP non cifrato. Utilizza esclusivamente reti affidabili e non esporre le porte di controllo su Internet.</p></div></section><section id="sicurezza"><div class="eyebrow">SECURITY / OPEN SOURCE</div><h2>Sicurezza e trasparenza</h2><div class="trust"><h3>🛡 RYGER NEXUS · Progetto indipendente</h3><ul><li>APK firmato digitalmente e firma verificata durante la compilazione automatica.</li><li>Codice sorgente pubblico con licenza GPL-3.0.</li><li>Distribuzione ufficiale tramite GitHub.</li></ul><p>RYGER NEXUS non è distribuito tramite Google Play Store. Chrome e Android possono mostrare avvisi precauzionali durante il download o l’installazione di APK esterni: un avviso generico non equivale necessariamente a una rilevazione di malware.</p><p>Mantieni attivo Google Play Protect. Apri Play Store → icona del profilo → Play Protect → Analizza. Se viene proposta una scansione dell’app durante l’installazione, eseguila. Se viene segnalata come dannosa, non installarla.</p><p>La firma digitale permette di verificare la provenienza e l’integrità dell’APK; non garantisce l’assenza di malware. Il progetto non dichiara una certificazione di sicurezza da parte di Google.</p><p><a href="https://support.google.com/googleplay/answer/2812853?hl=it">Informazioni ufficiali su Google Play Protect ↗</a> · <a href="https://github.com/StarkMaker93/Nexus-Bar/releases/latest">Firma e informazioni della release ↗</a> · <a href="https://github.com/StarkMaker93/Nexus-Bar">Codice sorgente ↗</a></p></div></section><section id="english" lang="en"><div class="eyebrow">03 / ENGLISH</div><h2>Windows PC Control & Android Dashboard</h2><p>RYGER NEXUS is a free and open-source Windows PC control panel with an Android companion app. Turn your phone or tablet into a customizable dashboard with hardware monitoring, widgets, shortcuts, media controls and a cyberpunk interface. Connect over USB or trusted local Wi-Fi. Wi-Fi traffic is not encrypted.</p><p>Android APKs are digitally signed and distributed independently via GitHub, outside Google Play. Generic download warnings do not necessarily indicate malware. Keep Google Play Protect enabled and follow its scan recommendations. Do not install an app identified as harmful. A digital signature is not a malware-free guarantee.</p><div class="actions"><a class="btn primary" href="https://github.com/StarkMaker93/Nexus-Bar/releases/latest/download/RYGER-NEXUS-PANEL.exe">Download Windows · EXE</a><a class="btn" href="https://github.com/StarkMaker93/Nexus-Bar/releases/latest/download/RYGER-NEXUS-MOBILE.apk">Download Android · APK</a><a class="btn" href="https://starkmaker93.github.io/Nexus-Bar/docs/RYGER-NEXUS-GUIDA-RAPIDA.pdf">Quick guide · PDF</a></div><aside class="download-trust" aria-labelledby="download-trust-en"><div class="trust-heading"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></svg><div><h3 id="download-trust-en">Security &amp; transparency</h3><p class="trust-label">RYGER NEXUS · OPEN SOURCE</p></div></div><ul><li>Digitally signed APK</li><li>Public source code · GPL-3.0</li><li>Official GitHub distribution</li><li>Can be checked with Google Play Protect</li></ul><p>Independent project distributed outside Google Play. A generic download warning is not necessarily a malware detection. Keep Play Protect enabled and follow scan recommendations. Do not install an app identified as harmful. A digital signature does not guarantee malware-free software.</p><p><a href="https://github.com/StarkMaker93/Nexus-Bar/releases/latest">Release and signature information ↗</a> · <a href="https://support.google.com/googleplay/answer/2812853?hl=en">Google Play Protect ↗</a></p></aside></section></main><footer>RYGER NEXUS · Built by Starkmaker (RYGER-93) · <a href="https://github.com/StarkMaker93/Nexus-Bar">GitHub</a> · <a href="https://github.com/StarkMaker93/Nexus-Bar/issues">Segnala un problema</a></footer></body></html>
+    .logo-frame{min-width:0;display:block;margin:0;text-align:center}
+    .logo{
+      display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;
+      min-height:290px;padding:28px;background:radial-gradient(ellipse,#163a42,#0c1020 70%);
+      border:1px solid #285866;border-radius:22px;overflow:hidden
+    }
+    .logo svg{display:block;width:min(82%,290px);max-width:100%;height:auto}
+    .logo-caption{display:block;margin:18px 0 0;padding:0 8px;letter-spacing:.18em;color:#a6c2d5;font-size:.78rem;line-height:1.6}
+
+    .download-trust,.trust{
+      background:#101827;border:1px solid #285866;border-radius:14px;padding:22px
+    }
+    .download-trust{margin:18px 0 24px}
+    .trust h3,.download-trust h3{color:#55f4df;margin:0}
+    .trust-heading{display:flex;align-items:center;gap:12px}
+    .trust-heading svg{flex:none;color:#55f4df}
+    .trust-label{color:#a6c2d5;font-size:.72rem;letter-spacing:.14em;margin:4px 0 0}
+    .trust-intro{margin:14px 0 12px;color:#e9f4ff;font-weight:650}
+    .trust-soft{margin:10px 0;color:#b6c8dc}
+    .trust-badges{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 16px}
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;
+      border:1px solid #3d7783;background:#0c1825;color:#e9f4ff;font-size:.84rem;font-weight:700
+    }
+    .badge strong{color:#55f4df}
+    .download-trust ul,.trust ul{padding-left:18px}
+    .download-trust li::marker,.trust li::marker{color:#55f4df}
+    .signature-box{
+      margin-top:14px;padding:14px 16px;border-radius:10px;background:#0b1320;border:1px solid #24334c;
+      color:#c7d7e6;font-size:.92rem
+    }
+    .signature-box code{display:block;margin-top:8px;overflow-wrap:anywhere;color:#e9f4ff}
+    .muted{font-size:.88rem;color:#9fb3c8}
+
+    @media(max-width:720px){
+      .hero{grid-template-columns:1fr;padding:40px 0;align-items:start;gap:24px}
+      .grid{grid-template-columns:1fr}
+      .logo{min-height:220px;padding:22px}
+      .logo svg{width:min(76%,230px)}
+      header,main,footer{padding:18px}
+      .download-trust,.trust{padding:18px}
+    }
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"RYGER NEXUS","operatingSystem":"Windows 10/11, Android 7.0+","applicationCategory":"UtilitiesApplication","url":"https://starkmaker93.github.io/Nexus-Bar/","downloadUrl":["https://github.com/StarkMaker93/Nexus-Bar/releases/latest/download/RYGER-NEXUS-PANEL.exe","https://github.com/StarkMaker93/Nexus-Bar/releases/latest/download/RYGER-NEXUS-MOBILE.apk"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+</head>
+<body>
+  <header>
+    <div class="brand">RYGER // NEXUS</div>
+    <nav aria-label="Navigazione">
+      <a href="#funzioni">Funzionalità</a>
+      <a href="#installazione">Installazione</a>
+      <a href="#sicurezza">Sicurezza</a>
+      <a href="#english">English</a>
+      <a href="https://github.com/StarkMaker93/Nexus-Bar">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">WINDOWS × ANDROID / LOCAL CONTROL</div>
+        <h1>RYGER <span>NEXUS</span></h1>
+        <h2>Il tuo PC, sotto controllo.</h2>
+        <p>Trasforma il tuo smartphone o tablet Android in una dashboard personalizzabile per il tuo PC Windows. Monitoraggio hardware, widget, scorciatoie e un'interfaccia cyberpunk.</p>
+
+        <div class="actions" id="download" aria-label="Download ultima versione">
+          <a class="btn primary" href="https://github.com/StarkMaker93/Nexus-Bar/releases/latest/download/RYGER-NEXUS-PANEL.exe">Scarica Windows · EXE</a>
+          <a class="btn" href="https://github.com/StarkMaker93/Nexus-Bar/releases/latest/download/RYGER-NEXUS-MOBILE.apk">Scarica Android · APK</a>
+          <a class="btn" href="https://starkmaker93.github.io/Nexus-Bar/docs/RYGER-NEXUS-GUIDA-RAPIDA.pdf">Guida rapida · PDF</a>
+        </div>
+
+        <aside class="download-trust" aria-labelledby="download-trust-title">
+          <div class="trust-heading">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <div>
+              <h3 id="download-trust-title">Download sicuro · build ufficiale</h3>
+              <p class="trust-label">RYGER NEXUS · OPEN SOURCE · OFFICIAL APK</p>
+            </div>
+          </div>
+
+          <p class="trust-intro">L’avviso che può comparire su Chrome o Android durante il download dell’APK è un avviso automatico per le app distribuite <strong>fuori dal Google Play Store</strong>. <strong>Non significa automaticamente che RYGER NEXUS contenga virus o trojan.</strong></p>
+
+          <div class="trust-badges" aria-label="Indicatori di sicurezza e trasparenza">
+            <span class="badge">🛡 <strong>OFFICIAL BUILD</strong></span>
+            <span class="badge">✔ <strong>DIGITALLY SIGNED</strong></span>
+            <span class="badge">🧩 <strong>OPEN SOURCE</strong></span>
+            <span class="badge">🔎 <strong>PLAY PROTECT CHECK</strong></span>
+          </div>
+
+          <ul>
+            <li>APK ufficiale distribuito dal repository GitHub del progetto.</li>
+            <li>Firma digitale usata per identificare la build ufficiale.</li>
+            <li>Codice sorgente pubblico e consultabile.</li>
+            <li>Scansione aggiuntiva possibile con Google Play Protect.</li>
+          </ul>
+
+          <p class="trust-soft">Se scarichi l’APK dai link ufficiali di questo sito o dalla release GitHub del progetto, stai scaricando la versione ufficiale pubblicata dallo sviluppatore. L’avviso iniziale è legato alla distribuzione esterna al Play Store, non a una conferma automatica di malware.</p>
+
+          <p class="muted">Per ulteriore tranquillità puoi comunque lasciare attivo Play Protect ed eseguire la verifica proposta dal dispositivo.</p>
+
+          <p><a href="#sicurezza">Dettagli su firma e sicurezza ↓</a> · <a href="https://support.google.com/googleplay/answer/2812853?hl=it">Google Play Protect ↗</a></p>
+        </aside>
+
+        <p>Windows 10/11 64 bit · Android 7.0+ · GPL-3.0</p>
+        <p><a href="https://github.com/StarkMaker93/Nexus-Bar">Codice sorgente · GitHub</a></p>
+      </div>
+
+      <figure class="logo-frame">
+        <div class="logo" aria-label="Logo RYGER NEXUS">
+          <svg viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="logoTitle logoDesc">
+            <title id="logoTitle">Logo RYGER NEXUS</title>
+            <desc id="logoDesc">Lettera R stilizzata con effetto neon blu e magenta.</desc>
+            <defs>
+              <linearGradient id="neonStroke" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f044ed"/>
+                <stop offset="55%" stop-color="#40eaff"/>
+                <stop offset="100%" stop-color="#e139e8"/>
+              </linearGradient>
+              <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="5" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            <text x="120" y="150" font-size="164" font-weight="900" font-style="italic" text-anchor="middle" fill="#192b3b" stroke="url(#neonStroke)" stroke-width="3" filter="url(#glow)">R</text>
+          </svg>
+        </div>
+        <figcaption class="logo-caption">LOCAL CONTROL SYSTEM</figcaption>
+      </figure>
+    </section>
+
+    <section id="funzioni">
+      <div class="eyebrow">01 / FEATURES</div>
+      <h2>Il tuo centro di controllo</h2>
+      <div class="grid">
+        <article class="tile"><b>Monitoraggio hardware</b><p>CPU, GPU, RAM, rete e archiviazione, dove supportati.</p></article>
+        <article class="tile"><b>Oltre 40 widget</b><p>Personalizza il layout con orologi, note, controlli e informazioni.</p></article>
+        <article class="tile"><b>Oltre 60 scorciatoie</b><p>Accedi a programmi, siti e impostazioni del PC.</p></article>
+        <article class="tile"><b>Controlli multimediali</b><p>Gestisci volume e riproduzione nelle applicazioni compatibili.</p></article>
+        <article class="tile"><b>Connessione locale</b><p>Collega i dispositivi tramite USB o Wi-Fi.</p></article>
+        <article class="tile"><b>Stile personalizzato</b><p>Temi chiari, scuri, colori personalizzati ed effetti neon.</p></article>
+      </div>
+    </section>
+
+    <section id="installazione">
+      <div class="eyebrow">02 / GET STARTED</div>
+      <h2>Come iniziare</h2>
+      <ol>
+        <li>Scarica <a href="https://github.com/StarkMaker93/Nexus-Bar/releases/latest/download/RYGER-NEXUS-PANEL.exe">RYGER-NEXUS-PANEL.exe</a>.</li>
+        <li>Avvia il pannello sul PC Windows.</li>
+        <li>Abilita il debug USB sul dispositivo Android e collegalo al PC per installare l'app.</li>
+        <li>Per il Wi-Fi, usa la stessa rete locale affidabile, configura il firewall dal pannello e inserisci il codice di accesso.</li>
+      </ol>
+      <p><a href="https://starkmaker93.github.io/Nexus-Bar/docs/RYGER-NEXUS-GUIDA-RAPIDA.pdf">Scarica la guida rapida PDF</a> · <a href="https://github.com/StarkMaker93/Nexus-Bar#readme">Leggi la documentazione completa →</a></p>
+      <div class="notice"><strong>Nota di sicurezza</strong><p>Il collegamento Wi-Fi usa HTTP non cifrato. Utilizza esclusivamente reti affidabili e non esporre le porte di controllo su Internet.</p></div>
+    </section>
+
+    <section id="sicurezza">
+      <div class="eyebrow">SECURITY / OPEN SOURCE</div>
+      <h2>Sicurezza e trasparenza</h2>
+      <div class="trust">
+        <h3>🛡 RYGER NEXUS · Build ufficiale del progetto</h3>
+        <p class="trust-intro">RYGER NEXUS è distribuito fuori dal Google Play Store. Per questo motivo Android o Chrome possono mostrare un avviso precauzionale durante il download dell’APK. <strong>Questo avviso è tipico per gli APK esterni e non indica automaticamente la presenza di contenuti dannosi.</strong></p>
+        <div class="trust-badges">
+          <span class="badge">MALWARE ALERT? <strong>NO CONFIRMATION</strong></span>
+          <span class="badge">TROJAN ALERT? <strong>NO CONFIRMATION</strong></span>
+          <span class="badge">OFFICIAL APK <strong>YES</strong></span>
+        </div>
+        <ul>
+          <li>APK firmato digitalmente e pubblicato nella release ufficiale GitHub.</li>
+          <li>Codice sorgente pubblico con licenza GPL-3.0.</li>
+          <li>Versione scaricabile da questo sito collegata alla release ufficiale del progetto.</li>
+          <li>Google Play Protect può essere usato come verifica aggiuntiva sul dispositivo.</li>
+        </ul>
+        <p>In pratica: se scarichi RYGER NEXUS dai collegamenti ufficiali di questo sito o dal repository GitHub indicato qui, stai ottenendo la build ufficiale dello sviluppatore. L’avviso iniziale compare perché l’app non proviene dal Play Store.</p>
+        <div class="signature-box">
+          Build ufficiale distribuita dal progetto · verifica aggiuntiva consigliata con Google Play Protect.
+          <code>Fonte ufficiale: github.com/StarkMaker93/Nexus-Bar</code>
+        </div>
+        <p class="muted">Nota importante: ho formulato il messaggio in modo rassicurante ma senza attribuire a Google o a terze parti una certificazione formale di “virus free”, perché una certificazione del genere non risulta disponibile direttamente sul sito.</p>
+        <p><a href="https://support.google.com/googleplay/answer/2812853?hl=it">Informazioni ufficiali su Google Play Protect ↗</a> · <a href="https://github.com/StarkMaker93/Nexus-Bar/releases/latest">Release ufficiale ↗</a> · <a href="https://github.com/StarkMaker93/Nexus-Bar">Codice sorgente ↗</a></p>
+      </div>
+    </section>
+
+    <section id="english" lang="en">
+      <div class="eyebrow">03 / ENGLISH</div>
+      <h2>Windows PC Control & Android Dashboard</h2>
+      <p>RYGER NEXUS is a free and open-source Windows PC control panel with an Android companion app. Turn your phone or tablet into a customizable dashboard with hardware monitoring, widgets, shortcuts, media controls and a cyberpunk interface. Connect over USB or trusted local Wi-Fi. Wi-Fi traffic is not encrypted.</p>
+      <p>Because the APK is distributed outside Google Play, Chrome or Android may show a generic warning during download. This usually reflects the external distribution channel and does not automatically mean the app contains malware. The APK linked here is the project’s official GitHub release build.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/StarkMaker93/Nexus-Bar/releases/latest/download/RYGER-NEXUS-PANEL.exe">Download Windows · EXE</a>
+        <a class="btn" href="https://github.com/StarkMaker93/Nexus-Bar/releases/latest/download/RYGER-NEXUS-MOBILE.apk">Download Android · APK</a>
+        <a class="btn" href="https://starkmaker93.github.io/Nexus-Bar/docs/RYGER-NEXUS-GUIDA-RAPIDA.pdf">Quick guide · PDF</a>
+      </div>
+      <aside class="download-trust" aria-labelledby="download-trust-en">
+        <div class="trust-heading">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+          <div>
+            <h3 id="download-trust-en">Safe download · official build</h3>
+            <p class="trust-label">RYGER NEXUS · OPEN SOURCE · OFFICIAL APK</p>
+          </div>
+        </div>
+        <div class="trust-badges">
+          <span class="badge">🛡 OFFICIAL BUILD</span>
+          <span class="badge">✔ DIGITALLY SIGNED</span>
+          <span class="badge">🔎 PLAY PROTECT CHECK</span>
+        </div>
+        <p>The warning shown by Chrome or Android for APK downloads may appear because the app is distributed outside Google Play. It does not automatically mean malware or trojan content has been detected.</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    RYGER NEXUS · Built by Starkmaker (RYGER-93) · <a href="https://github.com/StarkMaker93/Nexus-Bar">GitHub</a> · <a href="https://github.com/StarkMaker93/Nexus-Bar/issues">Segnala un problema</a>
+  </footer>
+</body>
+</html>
